@@ -22,7 +22,7 @@
   --color-ink-2: oklch(38% 0.007 106);
   --color-muted: oklch(48% 0.007 106);
   --color-rule: oklch(77% 0.005 106);
-  --color-accent: oklch(42% 0.078 116); /* el color del ladrillo: cambiando este cambia todo */
+  --color-accent: oklch(42% 0.078 116); /* el color del punto: cambiando este cambia todo */
   --color-accent-ink: oklch(97% 0.004 106);
   --color-field: var(--color-accent);
   --color-field-rule: color-mix(in oklab, var(--color-accent) 70%, var(--color-paper));
@@ -141,14 +141,14 @@ img { display: block; max-width: 100%; height: auto; }
 /* ---------- Movimiento ----------
    Todo depende de la clase .js, que agrega movimiento.js.
    Sin JavaScript, o con "reducir movimiento" activado, la página queda quieta y completa. */
-.brick { display: none; }
+.dot { display: none; }
 html.pinned { scroll-padding-top: 0; }
 
-/* La escena fija: el ladrillo crece y las etapas se construyen encima */
+/* La escena fija: el punto crece y las etapas se construyen encima */
 .pinned .scene { height: 420svh; }
 .pinned .scene__view { position: sticky; top: 0; height: 100svh; overflow: clip; }
 .pinned .hero { height: calc(100svh - 80px); min-height: 0; }
-.pinned .brick { position: absolute; inset: 0; z-index: 1; display: block; background: var(--color-field); clip-path: inset(100% 0 0 0); animation: llenar 300ms var(--ease-out) 900ms backwards; }
+.pinned .dot { position: absolute; inset: 0; z-index: 1; display: block; background: var(--color-field); clip-path: circle(0); animation: llenar 300ms var(--ease-out) 900ms backwards; }
 .pinned .stages { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; padding-block: var(--space-lg); background: transparent; visibility: hidden; }
 .pinned .stages h2 { margin-bottom: var(--space-lg); }
 .pinned .stages li { position: relative; padding-block: var(--space-sm); border-top-color: transparent; }
@@ -156,11 +156,11 @@ html.pinned { scroll-padding-top: 0; }
 .pinned .stages li h3 { font-size: min(6.9vw, 6.9rem, 13svh); font-weight: var(--weight, 100); }
 .pinned .stages li p { opacity: var(--text, 0); }
 
-/* El ladrillo que sigue al mouse; sobre un enlace crece y se vuelve transparente */
+/* El círculo que sigue al mouse; sobre un enlace crece y se vuelve transparente */
 .cursor { position: fixed; top: 0; left: 0; z-index: 10; width: 56px; height: 56px; margin: -28px 0 0 -28px; color: var(--color-accent); pointer-events: none; opacity: 0; transition: opacity var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
 .cursor.on { opacity: 1; }
 .cursor.light { color: var(--color-paper); }
-.cursor::before { content: ""; position: absolute; inset: 0; background: currentColor; transform: scale(0.25); transition: transform 300ms var(--ease-out), opacity var(--dur-short) var(--ease-out); }
+.cursor::before { content: ""; position: absolute; inset: 0; background: currentColor; transform: scale(0.25); border-radius: 50%; transition: transform 300ms var(--ease-out), opacity var(--dur-short) var(--ease-out); }
 .cursor.link::before { transform: none; opacity: 0.18; }
 .cursor.over-btn::before { opacity: 0; }
 
@@ -179,9 +179,9 @@ html.pinned { scroll-padding-top: 0; }
 .js .project__name p, .js .project__text > *, .js .about > p { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out) 300ms, transform 700ms var(--ease-out) 300ms; }
 .js .project__text > :nth-child(2) { transition-delay: 400ms; }
 .js .seen .project__name p, .js .seen .project__text > *, .js .about.seen > p { opacity: 1; transform: none; }
-/* La foto se abre desde un cuadrado, como el ladrillo del inicio */
-.js .project__photo img { clip-path: inset(38% 43%); transition: clip-path 1200ms var(--ease-out) 150ms; }
-.js .project.seen .project__photo img { clip-path: inset(0); }
+/* La foto se abre desde un círculo, como el punto del inicio */
+.js .project__photo img { clip-path: circle(8% at 50% 50%); transition: clip-path 1200ms var(--ease-out) 150ms; }
+.js .project.seen .project__photo img { clip-path: circle(75% at 50% 50%); }
 
 /* Herramientas: las filas llegan una tras otra */
 .js .tools tr { opacity: 0; transform: translateX(-32px); transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out); }

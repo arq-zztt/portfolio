@@ -16,7 +16,7 @@
   };
 
   // 2. La escena fija del comienzo
-  const scene = $('.scene'), view = $('.scene__view'), hero = $('.hero'), brick = $('.brick'), stages = $('.stages');
+  const scene = $('.scene'), view = $('.scene__view'), hero = $('.hero'), circle = $('.dot'), stages = $('.stages');
   const rows = [...stages.querySelectorAll('li')], title = stages.querySelector('h2');
   const dot = $('.mass').lastElementChild;
   const clamp = (n) => Math.min(1, Math.max(0, n));
@@ -30,18 +30,20 @@
     pinned = stages.firstElementChild.offsetHeight + 32 <= innerHeight && hero.scrollHeight <= hero.clientHeight + 1;
     root.classList.toggle('pinned', pinned);
     if (!pinned) { stages.style.visibility = hero.style.visibility = ''; return; }
-    // Lugar exacto del punto cuadrado de "obra."
+    // Lugar exacto del punto de "obra."
     const ctx = document.createElement('canvas').getContext('2d'), cs = getComputedStyle(dot);
     ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const m = ctx.measureText('.'), r = dot.getBoundingClientRect(), v = view.getBoundingClientRect();
-    const size = m.actualBoundingBoxRight + m.actualBoundingBoxLeft;
     const base = document.createElement('span');
     base.style.cssText = 'display:inline-block;width:0;height:0';
     dot.append(base);
     const y = base.getBoundingClientRect().bottom - v.top;
     base.remove();
-    const x = r.left - v.left - m.actualBoundingBoxLeft;
-    box = { t: y - m.actualBoundingBoxAscent - 1, l: x - 1, b: v.height - y - m.actualBoundingBoxDescent - 1, r: v.width - x - size - 1 };
+    // Centro y radio del punto; "far" es la esquina más lejana, para cubrir toda la pantalla
+    const x = r.left - v.left + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+    const cy = y - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+    const rad = (m.actualBoundingBoxRight + m.actualBoundingBoxLeft) / 2 + 1;
+    box = { x, y: cy, rad, far: Math.hypot(Math.max(x, v.width - x), Math.max(cy, v.height - cy)) + 2 };
     draw();
   }
 
@@ -50,8 +52,8 @@
     showEnd();
     if (!pinned) return;
     const p = -scene.getBoundingClientRect().top / innerHeight;
-    const k = 1 - inOut(clamp(p / FLOOD));
-    brick.style.clipPath = `inset(${box.t * k}px ${box.r * k}px ${box.b * k}px ${box.l * k}px)`;
+    const k = inOut(clamp(p / FLOOD));
+    circle.style.clipPath = `circle(${box.rad + (box.far - box.rad) * k}px at ${box.x}px ${box.y}px)`;
     hero.style.visibility = p >= FLOOD ? 'hidden' : '';
     stages.style.visibility = p > FLOOD - 0.1 ? 'visible' : 'hidden';
     title.style.opacity = clamp((p - FLOOD + 0.1) / 0.2);
@@ -72,7 +74,7 @@
   addEventListener('resize', () => { if (innerWidth !== width || innerWidth > 800) { width = innerWidth; measure(); } });
   width = innerWidth;
 
-  // 3. El ladrillo que sigue al mouse (solo con mouse; el cursor normal se sigue viendo)
+  // 3. El círculo que sigue al mouse (solo con mouse; el cursor normal se sigue viendo)
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const c = document.createElement('div');
     c.className = 'cursor';
@@ -83,7 +85,7 @@
       const el = document.elementFromPoint(mx, my);
       c.classList.toggle('link', !!el?.closest('a, button'));
       c.classList.toggle('over-btn', !!el?.closest('.btn'));
-      c.classList.toggle('light', !!el?.closest('.stages, .contact, .brick'));
+      c.classList.toggle('light', !!el?.closest('.stages, .contact, .dot'));
     };
     const follow = (now) => {
       const f = 1 - Math.exp(-Math.min(now - last, 50) / 90); // mismo retraso en cualquier pantalla
