@@ -1,107 +1,117 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title> Camila Bazzetta — Arquitecta</title>
-  <style>
-    body {
-      max-width: 650px;
-      margin: 3rem auto;
-      padding: 0 1.25rem;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
-      color: #111;
-    }
-    h1 { margin-bottom: 0.2rem; }
-    .subtitle { color: #555; font-size: 1.05rem; margin-top: 0; margin-bottom: 1.2rem; }
-    .bio { color: #222; margin-bottom: 1.5rem; }
-    nav a, footer a { margin-right: 1.2rem; color: #0055cc; text-decoration: none; }
-    nav a:hover, footer a:hover { text-decoration: underline; }
-    h2 { margin-top: 2.5rem; border-bottom: 1px solid #eee; padding-bottom: 0.3rem; font-size: 1.25rem; }
-    h3 { margin-bottom: 0.2rem; font-size: 1.05rem; }
-    ul { list-style: none; padding: 0; }
-    li { margin-bottom: 1.4rem; }
-    .meta { color: #666; font-size: 0.9rem; display: block; margin-bottom: 0.4rem; }
-    .title { font-weight: 600; color: #111; text-decoration: none; }
-    .title:hover { text-decoration: underline; }
-    .tags { font-size: 0.88rem; color: #444; background: #f5f5f5; padding: 0.6rem 0.8rem; border-radius: 4px; }
-    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; font-size: 0.95rem; }
-  </style>
+  <title>Camila Bazzetta, arquitecta</title>
+  <meta name="description" content="Camila Bazzetta, arquitecta. Arquitectura, interiorismo y dirección de obra para viviendas y locales comerciales.">
+  <link rel="preload" href="fonts/archivo-variable.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <header>
-    <h1>Camila Bazzetta</h1>
-    <p class="subtitle">Arquitectura · Diseño Integral · Interiorismo &amp; Desarrollo de Obra</p>
-    
-    <p class="bio">
-      Como arquitecta especializada en diseño integral, interiorismo y desarrollo de obra, lidero proyectos de punta a punta combinando creatividad, precisión técnica y un fuerte enfoque tecnológico. Cuento con sólida experiencia en el trato directo con clientes y proyectos de alta gama, abarcando desde residencias exclusivas en barrios cerrados y countries como Nordelta hasta el diseño y materialización de locales comerciales para marcas líderes como Rapanui.
-    </p>
 
-    <nav>
-      <a href="#proyectos">Proyectos &amp; Obra</a>
-      <a href="#metodologia">Enfoque &amp; Herramientas</a>
-      <a href="#notas">Notas</a>
+  <header class="container top">
+    <a class="top__name" href="#inicio">Camila Bazzetta</a>
+    <nav class="top__links" aria-label="Principal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#metodologia">Enfoque</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </header>
 
   <main>
-    <section id="proyectos">
-      <h2>Proyectos &amp; Experiencia</h2>
-      <ul>
-        <li>
-          <h3>Locales Comerciales — Rapanui</h3>
-          <span class="meta">Diseño Comercial · Documentación Técnica · Materialización</span>
-          <p>Diseño, resolución de detalles constructivos, selección de materialidades y seguimiento de obra para locales de marca líder, garantizando identidad espacial y eficiencia ejecutiva.</p>
-        </li>
-        <li>
-          <h3>Residencias Exclusivas — Nordelta &amp; Barrios Cerrados</h3>
-          <span class="meta">Arquitectura Residencial · Interiorismo · Dirección de Obra</span>
-          <p>Desarrollo integral de viviendas unifamiliares de alta gama, desde el concepto arquitectónico inicial y el interiorismo hasta la dirección técnica en obra y trato directo con clientes.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section id="metodologia">
-      <h2>Enfoque &amp; Flujo Digital</h2>
-      <p>
-        Mi trabajo integra el diseño conceptual, la resolución de detalles constructivos, la selección de materialidades y la dirección técnica en obra, apoyándome en flujos de trabajo digitales avanzados para transmitir cada propuesta espacial con máximo realismo e impacto visual.
-      </p>
-      <div class="tags">
-        <strong>BIM &amp; CAD:</strong> Revit, Archicad, AutoCAD<br>
-        <strong>Modelado 3D &amp; Render:</strong> SketchUp, Rhino, D5 Render, Enscape, V-Ray, Lumion<br>
-        <strong>Postproducción &amp; Gráfica:</strong> Adobe Creative Suite
+    <section class="container hero" id="inicio">
+      <h1><span>Del concepto</span> <span class="mass">a la obra.</span></h1>
+      <div class="hero__foot">
+        <p>Arquitectura, interiorismo y dirección de obra para viviendas y locales comerciales.</p>
+        <div class="hero__actions">
+          <a class="btn" href="mailto:camilabazzetta@gmail.com">Escribime</a>
+          <a class="quiet" href="#proyectos">Ver proyectos</a>
+        </div>
       </div>
     </section>
 
-    <section id="notas">
-      <h2>Notas &amp; Procesos</h2>
-      <ul>
-        <li>
-          <span class="meta">Dic 2026</span>
-          <a class="title" href="#">Del concepto a la obra: coordinación BIM en proyectos residenciales</a>
-          <div>Cómo reducir imprevistos en obra mediante documentación técnica precisa y modelado previo.</div>
-        </li>
-        <li>
-          <span class="meta">Nov 2026</span>
-          <a class="title" href="#">Materialidad y atmósfera en espacios comerciales de alta rotación</a>
-          <div>Criterios de selección de materiales nobles y durables para locales gastronómicos y retail.</div>
-        </li>
-      </ul>
+    <section class="container work" id="proyectos">
+      <h2>Proyectos y obra</h2>
+
+      <article class="project">
+        <!-- FOTO: subir la imagen a la carpeta "imagenes" y quitar las marcas de comentario de este bloque.
+        <figure class="project__photo">
+          <img src="imagenes/rapanui.jpg" width="1920" height="1080" alt="Describir qué se ve en la foto">
+          <figcaption>Lugar, año y crédito de la foto</figcaption>
+        </figure>
+        -->
+        <div class="project__name">
+          <h3>Rapanui</h3>
+          <p>Locales comerciales</p>
+        </div>
+        <div class="project__text">
+          <p>Diseño, resolución de detalles constructivos, selección de materialidades y seguimiento de obra para los locales de la marca.</p>
+          <ul>
+            <li>Diseño comercial</li>
+            <li>Documentación técnica</li>
+            <li>Materialización</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project">
+        <!-- FOTO: igual que arriba, con imagenes/nordelta.jpg -->
+        <div class="project__name">
+          <h3>Nordelta</h3>
+          <p>Residencias en barrios cerrados</p>
+        </div>
+        <div class="project__text">
+          <p>Desarrollo integral de viviendas unifamiliares, desde el concepto arquitectónico y el interiorismo hasta la dirección técnica en obra.</p>
+          <ul>
+            <li>Arquitectura residencial</li>
+            <li>Interiorismo</li>
+            <li>Dirección de obra</li>
+          </ul>
+        </div>
+      </article>
     </section>
+
+    <section class="stages" id="metodologia">
+      <div class="container">
+        <h2>Cada etapa le suma peso al proyecto</h2>
+        <ol>
+          <li><h3>Concepto</h3><p>Conceptualización espacial, con modelos y renders para decidir antes de construir.</p></li>
+          <li><h3>Documentación</h3><p>Documentación ejecutiva y resolución de detalles constructivos.</p></li>
+          <li><h3>Materialidad</h3><p>Mobiliario a medida y selección de materiales.</p></li>
+          <li><h3>Obra</h3><p>Coordinación de gremios y dirección técnica en sitio.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="container about" id="sobre-mi">
+      <h2>De punta a punta, en trato directo con el cliente</h2>
+      <p>Soy arquitecta, especializada en diseño integral, interiorismo y desarrollo de obra. Trabajo con flujos digitales avanzados para que cada propuesta se entienda antes de construirse.</p>
+      <table class="tools">
+        <tbody>
+          <tr><th scope="row">BIM y CAD</th><td>Revit, Archicad, AutoCAD</td></tr>
+          <tr><th scope="row">Modelado 3D y render</th><td>SketchUp, Rhino, D5 Render, Enscape, V-Ray, Lumion</td></tr>
+          <tr><th scope="row">Postproducción y gráfica</th><td>Adobe Creative Suite</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- NOTAS: la sección vuelve cuando haya artículos publicados.
+      Dic 2026: Del concepto a la obra: coordinación BIM en proyectos residenciales
+      Nov 2026: Materialidad y atmósfera en espacios comerciales de alta rotación
+    -->
   </main>
 
-  <footer id="contacto">
-    <h2>Contacto</h2>
-    <p>Para consultas sobre proyectos de arquitectura, interiorismo o dirección de obra, podés escribirme directamente.</p>
-    <p>
-      <a href="mailto:tuemail@ejemplo.com">Email</a>
-      <a href="https://linkedin.com">LinkedIn</a>
-      <a href="https://instagram.com">Instagram</a>
-      <a href="https://behance.net">Behance / Portfolio</a>
-    </p>
-    <span class="meta">© 2026 Camila Bazzetta — Arquitectura</span>
+  <footer class="contact" id="contacto">
+    <div class="container">
+      <h2>¿Tenés un proyecto? Escribime.</h2>
+      <a class="contact__mail" href="mailto:camilabazzetta@gmail.com">camilabazzetta@gmail.com</a>
+      <div class="contact__foot">
+        <span>© 2026 Camila Bazzetta</span>
+        <a href="https://ar.linkedin.com/in/camilabazzetta">LinkedIn</a>
+      </div>
+    </div>
   </footer>
+
 </body>
 </html>
