@@ -3,6 +3,7 @@
  * axes: light/grotesk-sans/warm · posture: committed, the red oxide primer of structural steel carries the stages section · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E4 S4 R5 V4 · weakest: S, until her photographs arrive only the words are hers; the stages use her own terms */
 /* Hallmark · waive 38iii · one selector, .mass, the whole second line of the h1 · the change of weight between concepto and obra is the idea of the page */
+/* Hallmark · note · the owner asked for more motion than one reveal: a pinned opening scene, line-to-mass stages, section entrances, all off under reduced motion */
 /* Hallmark · dropped "Notas & Procesos", "Del concepto a la obra: coordinación BIM en proyectos residenciales", "Materialidad y atmósfera en espacios comerciales de alta rotación", notas, #notas, #, https://instagram.com, https://behance.net, https://linkedin.com, mailto:tuemail@ejemplo.com · the notes have no article yet and the links were placeholders; email and LinkedIn now point at the real ones in the README */
 
 @font-face {
@@ -62,6 +63,7 @@ a:active { transform: translateY(1px); }
 h1, h2, h3 { margin: 0; font-family: var(--font-display); font-synthesis: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
+[hidden] { display: none !important; }
 img { display: block; max-width: 100%; height: auto; }
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 
@@ -136,6 +138,53 @@ img { display: block; max-width: 100%; height: auto; }
 .contact__foot a { display: inline-flex; align-items: center; min-height: 44px; }
 .contact a:hover { color: var(--color-rule); }
 
+/* ---------- Movimiento ----------
+   Todo depende de la clase .js, que agrega movimiento.js.
+   Sin JavaScript, o con "reducir movimiento" activado, la página queda quieta y completa. */
+.brick { display: none; }
+html.pinned { scroll-padding-top: 0; }
+
+/* La escena fija: el ladrillo crece y las etapas se construyen encima */
+.pinned .scene { height: 420svh; }
+.pinned .scene__view { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.pinned .hero { height: calc(100svh - 80px); min-height: 0; }
+.pinned .brick { position: absolute; inset: 0; z-index: 1; display: block; background: var(--color-field); clip-path: inset(100% 0 0 0); animation: llenar 300ms var(--ease-out) 900ms backwards; }
+.pinned .stages { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; padding-block: var(--space-lg); background: transparent; visibility: hidden; }
+.pinned .stages h2 { margin-bottom: var(--space-lg); }
+.pinned .stages li { position: relative; padding-block: var(--space-sm); border-top-color: transparent; }
+.pinned .stages li::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--color-field-rule); transform: scaleX(var(--line, 0)); transform-origin: left; }
+.pinned .stages li h3 { font-size: min(6.9vw, 6.9rem, 13svh); font-weight: var(--weight, 100); }
+.pinned .stages li p { opacity: var(--text, 0); }
+
+/* Títulos que suben desde atrás de una línea */
+.rise { overflow: clip; padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.rise > span { display: block; }
+.work > h2.rise { margin-bottom: var(--space-2xl); }
+.js .rise > span { transform: translateY(125%); transition: transform 900ms var(--ease-out); }
+.js .seen .rise > span, .js .rise.seen > span { transform: none; }
+
+/* Proyectos: se traza la línea, sube el nombre, aparece el texto */
+.js .project { position: relative; border-top-color: transparent; }
+.js .project::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--color-ink); transform: scaleX(0); transform-origin: left; transition: transform 1100ms var(--ease-out); }
+.js .project.seen::before { transform: none; }
+.js .project .rise > span { transition-delay: 120ms; }
+.js .project__name p, .js .project__text > *, .js .about > p { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out) 300ms, transform 700ms var(--ease-out) 300ms; }
+.js .project__text > :nth-child(2) { transition-delay: 400ms; }
+.js .seen .project__name p, .js .seen .project__text > *, .js .about.seen > p { opacity: 1; transform: none; }
+/* La foto se abre desde un cuadrado, como el ladrillo del inicio */
+.js .project__photo img { clip-path: inset(38% 43%); transition: clip-path 1200ms var(--ease-out) 150ms; }
+.js .project.seen .project__photo img { clip-path: inset(0); }
+
+/* Herramientas: las filas llegan una tras otra */
+.js .tools tr { opacity: 0; transform: translateX(-32px); transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out); }
+.js .tools tr:nth-child(2) { transition-delay: 110ms; }
+.js .tools tr:nth-child(3) { transition-delay: 190ms; }
+.js .tools.seen tr { opacity: 1; transform: none; }
+
+/* Contacto: el email pasa de línea a trazo lleno */
+.js .contact__mail { font-weight: 100; transition: font-weight 1100ms var(--ease-out) 200ms; }
+.js .contact__mail.seen { font-weight: 850; }
+
 /* ---------- Pantallas chicas ---------- */
 @media (max-width: 60rem) {
   :root { --gutter: 24px; --section-gap: 96px; }
@@ -157,6 +206,9 @@ img { display: block; max-width: 100%; height: auto; }
   .tools th, .tools td { display: block; width: 100%; }
   .tools td { padding-top: 0; border-top: 0; }
   .tools th { padding-bottom: var(--space-2xs); }
+  .pinned .hero { height: calc(100svh - 104px); justify-content: flex-start; }
+  .pinned .stages li { gap: var(--space-2xs); }
+  .pinned .stages li h3 { font-size: min(10.8vw, 13svh); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

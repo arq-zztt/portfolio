@@ -7,6 +7,7 @@
   <meta name="description" content="Camila Bazzetta, arquitecta. Arquitectura, interiorismo y dirección de obra para viviendas y locales comerciales.">
   <link rel="preload" href="fonts/archivo-variable.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="estilos.css">
+  <script src="movimiento.js" defer></script>
 </head>
 <body>
 
@@ -20,6 +21,9 @@
   </header>
 
   <main>
+    <!-- Escena de apertura: el punto de "obra." crece como un ladrillo y sobre él se construyen las etapas -->
+    <div class="scene">
+      <div class="scene__view">
     <section class="container hero" id="inicio">
       <h1 aria-label="Del concepto a la obra."><span>Del concepto</span> <span class="mass"><span class="letra" data-l="a" style="--d:150ms"><span>a</span></span> <span class="letra" data-l="l" style="--d:260ms"><span>l</span></span><span class="letra" data-l="a" style="--d:350ms"><span>a</span></span> <span class="letra" data-l="o" style="--d:430ms"><span>o</span></span><span class="letra" data-l="b" style="--d:495ms"><span>b</span></span><span class="letra" data-l="r" style="--d:550ms"><span>r</span></span><span class="letra" data-l="a" style="--d:590ms"><span>a</span></span><span class="letra" data-l="." style="--d:620ms"><span>.</span></span></span></h1>
       <div class="hero__foot">
@@ -30,9 +34,23 @@
         </div>
       </div>
     </section>
+        <div class="brick" aria-hidden="true"></div>
+    <section class="stages" id="metodologia">
+      <div class="container">
+        <h2>Cada etapa le suma peso al proyecto</h2>
+        <ol>
+          <li><h3>Concepto</h3><p>Conceptualización espacial, con modelos y renders para decidir antes de construir.</p></li>
+          <li><h3>Documentación</h3><p>Documentación ejecutiva y resolución de detalles constructivos.</p></li>
+          <li><h3>Materialidad</h3><p>Mobiliario a medida y selección de materiales.</p></li>
+          <li><h3>Obra</h3><p>Coordinación de gremios y dirección técnica en sitio.</p></li>
+        </ol>
+      </div>
+    </section>
+      </div>
+    </div>
 
     <section class="container work" id="proyectos">
-      <h2>Proyectos y obra</h2>
+      <h2 class="rise"><span>Proyectos y obra</span></h2>
 
       <article class="project">
         <!-- FOTO: subir la imagen a la carpeta "imagenes" y quitar las marcas de comentario de este bloque.
@@ -42,7 +60,7 @@
         </figure>
         -->
         <div class="project__name">
-          <h3>Rapanui</h3>
+          <h3 class="rise"><span>Rapanui</span></h3>
           <p>Locales comerciales</p>
         </div>
         <div class="project__text">
@@ -58,7 +76,7 @@
       <article class="project">
         <!-- FOTO: igual que arriba, con imagenes/nordelta.jpg -->
         <div class="project__name">
-          <h3>Nordelta</h3>
+          <h3 class="rise"><span>Nordelta</span></h3>
           <p>Residencias en barrios cerrados</p>
         </div>
         <div class="project__text">
@@ -72,20 +90,8 @@
       </article>
     </section>
 
-    <section class="stages" id="metodologia">
-      <div class="container">
-        <h2>Cada etapa le suma peso al proyecto</h2>
-        <ol>
-          <li><h3>Concepto</h3><p>Conceptualización espacial, con modelos y renders para decidir antes de construir.</p></li>
-          <li><h3>Documentación</h3><p>Documentación ejecutiva y resolución de detalles constructivos.</p></li>
-          <li><h3>Materialidad</h3><p>Mobiliario a medida y selección de materiales.</p></li>
-          <li><h3>Obra</h3><p>Coordinación de gremios y dirección técnica en sitio.</p></li>
-        </ol>
-      </div>
-    </section>
-
     <section class="container about" id="sobre-mi">
-      <h2>De punta a punta, en trato directo con el cliente</h2>
+      <h2 class="rise"><span>De punta a punta, en trato directo con el cliente</span></h2>
       <p>Soy arquitecta, especializada en diseño integral, interiorismo y desarrollo de obra. Trabajo con flujos digitales avanzados para que cada propuesta se entienda antes de construirse.</p>
       <table class="tools">
         <tbody>
@@ -104,7 +110,7 @@
 
   <footer class="contact" id="contacto">
     <div class="container">
-      <h2>¿Tenés un proyecto? Escribime.</h2>
+      <h2 class="rise"><span>¿Tenés un proyecto? Escribime.</span></h2>
       <a class="contact__mail" href="mailto:camilabazzetta@gmail.com">camilabazzetta@gmail.com</a>
       <div class="contact__foot">
         <span>© 2026 Camila Bazzetta</span>
