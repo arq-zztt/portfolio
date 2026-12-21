@@ -32,14 +32,22 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('enter'); return; }
   root.classList.add('js');
 
+  // Títulos que giran: se separan en letras (los lectores de pantalla leen el título entero)
+  document.querySelectorAll('.spin').forEach((h) => {
+    const text = h.textContent.trim();
+    let i = 0;
+    h.setAttribute('aria-label', text);
+    h.innerHTML = text.split(' ').map((w) => `<span class="w" aria-hidden="true">${[...w].map((l) => `<span class="l" style="--i:${i++}">${l}</span>`).join('')}</span>`).join(' ');
+  });
+
   // 1. Lo que aparece una sola vez al entrar en pantalla
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -15% 0px' });
-  document.querySelectorAll('.rise, .bigs li, .index tbody tr, .case__photo, .case__lead, .points li, .about, .tools, .contact__mail').forEach((el) => io.observe(el));
+  document.querySelectorAll('.rise, .spin, .bigs li, .index tbody tr, .case__photo, .case__lead, .points li, .about, .tools, .contact__mail').forEach((el) => { if (!el.closest('.scene')) io.observe(el); });
   // Al final de la página ya no queda más para bajar: se muestra todo
   const showEnd = () => {
-    if (innerHeight + scrollY >= root.scrollHeight - 4) document.querySelectorAll('.rise, .points li, .index tbody tr').forEach((el) => el.classList.add('seen'));
+    if (innerHeight + scrollY >= root.scrollHeight - 4) document.querySelectorAll('.rise, main > :not(.scene) .spin, .points li, .index tbody tr').forEach((el) => el.classList.add('seen'));
   };
 
   addEventListener('scroll', showEnd, { passive: true });
@@ -60,7 +68,7 @@
     // Si las etapas no entran en la pantalla, la escena no se fija
     pinned = stages.firstElementChild.offsetHeight + 32 <= innerHeight && hero.scrollHeight <= hero.clientHeight + 1;
     root.classList.toggle('pinned', pinned);
-    if (!pinned) { stages.style.visibility = hero.style.visibility = ''; return; }
+    if (!pinned) { title.classList.add('seen'); stages.style.visibility = hero.style.visibility = ''; return; }
     // Lugar exacto del punto de "obra."
     const ctx = document.createElement('canvas').getContext('2d'), cs = getComputedStyle(dot);
     ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
@@ -87,14 +95,15 @@
     circle.style.clipPath = `circle(${box.rad + (box.far - box.rad) * k}px at ${box.x}px ${box.y}px)`;
     hero.style.visibility = p >= FLOOD ? 'hidden' : '';
     stages.style.visibility = p > FLOOD - 0.1 ? 'visible' : 'hidden';
-    title.style.opacity = clamp((p - FLOOD + 0.1) / 0.2);
+    // El título gira cada vez que el círculo termina de llenar la pantalla
+    title.classList.toggle('seen', p > FLOOD - 0.04);
     const thin = innerWidth <= 640 ? 220 : 100; // en el celular, la línea fina necesita más cuerpo
     rows.forEach((row, i) => {
       const drawn = clamp((p - FLOOD + 0.05 - i * 0.05) / 0.25);
       const built = clamp((p - START - 0.1 - i * STEP) / STEP);
       row.style.setProperty('--line', drawn);
       row.firstElementChild.style.opacity = drawn;
-      row.style.setProperty('--weight', Math.round(thin + (850 - thin) * built));
+      row.style.setProperty('--weight', Math.round(thin + (500 - thin) * built));
       row.style.setProperty('--text', clamp(built * 2));
     });
   }
@@ -105,7 +114,7 @@
   addEventListener('resize', () => { if (innerWidth !== width || innerWidth > 800) { width = innerWidth; measure(); } });
   width = innerWidth;
 
-  document.fonts.load('850 100px Jost').catch(() => {}).then(measure);
+  document.fonts.load('600 100px Jost').catch(() => {}).then(measure);
   }
 
   // 3. El círculo que sigue al mouse (solo con mouse; el cursor normal se sigue viendo)
