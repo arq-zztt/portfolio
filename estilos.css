@@ -215,6 +215,7 @@ html.pinned { scroll-padding-top: 0; }
   .tools td { padding-top: 0; border-top: 0; }
   .tools th { padding-bottom: var(--space-2xs); }
   .pinned .hero { height: calc(100svh - 104px); justify-content: flex-start; }
+  .hero h1, .stages li:nth-child(1) h3 { font-weight: 200; }
   .pinned .stages li { gap: var(--space-2xs); }
   .pinned .stages li h3 { font-size: min(10.8vw, 13svh); }
 }

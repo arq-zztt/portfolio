@@ -55,12 +55,13 @@
     hero.style.visibility = p >= FLOOD ? 'hidden' : '';
     stages.style.visibility = p > FLOOD - 0.1 ? 'visible' : 'hidden';
     title.style.opacity = clamp((p - FLOOD + 0.1) / 0.2);
+    const thin = innerWidth <= 640 ? 220 : 100; // en el celular, la línea fina necesita más cuerpo
     rows.forEach((row, i) => {
       const drawn = clamp((p - FLOOD + 0.05 - i * 0.05) / 0.25);
       const built = clamp((p - START - 0.1 - i * STEP) / STEP);
       row.style.setProperty('--line', drawn);
       row.firstElementChild.style.opacity = drawn;
-      row.style.setProperty('--weight', Math.round(100 + 750 * built));
+      row.style.setProperty('--weight', Math.round(thin + (850 - thin) * built));
       row.style.setProperty('--text', clamp(built * 2));
     });
   }
