@@ -71,6 +71,37 @@
   addEventListener('resize', () => { if (innerWidth !== width || innerWidth > 800) { width = innerWidth; measure(); } });
   width = innerWidth;
 
+  // 3. El ladrillo que sigue al mouse (solo con mouse; el cursor normal se sigue viendo)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const c = document.createElement('div');
+    c.className = 'cursor';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.append(c);
+    let mx = 0, my = 0, x = 0, y = 0, last = 0, running = false;
+    const look = () => {
+      const el = document.elementFromPoint(mx, my);
+      c.classList.toggle('link', !!el?.closest('a, button'));
+      c.classList.toggle('over-btn', !!el?.closest('.btn'));
+      c.classList.toggle('light', !!el?.closest('.stages, .contact, .brick'));
+    };
+    const follow = (now) => {
+      const f = 1 - Math.exp(-Math.min(now - last, 50) / 90); // mismo retraso en cualquier pantalla
+      last = now; x += (mx - x) * f; y += (my - y) * f;
+      c.style.transform = `translate(${x}px, ${y}px)`;
+      running = Math.hypot(mx - x, my - y) > 0.2;
+      if (running) requestAnimationFrame(follow);
+    };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY;
+      if (!c.classList.contains('on')) { x = mx; y = my; c.classList.add('on'); }
+      look();
+      if (!running) { running = true; last = performance.now(); requestAnimationFrame(follow); }
+    }, { passive: true });
+    addEventListener('scroll', () => { if (c.classList.contains('on')) requestAnimationFrame(look); }, { passive: true });
+    root.addEventListener('pointerleave', () => c.classList.remove('on'));
+  }
+
   // "Enfoque" lleva al momento en que las etapas ya están construidas
   const toStages = () => scrollTo(0, scrollY + scene.getBoundingClientRect().top + innerHeight * (START + 0.1 + STEP * 4));
   document.querySelectorAll('a[href="#metodologia"]').forEach((a) => a.addEventListener('click', (e) => {

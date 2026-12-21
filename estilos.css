@@ -156,6 +156,14 @@ html.pinned { scroll-padding-top: 0; }
 .pinned .stages li h3 { font-size: min(6.9vw, 6.9rem, 13svh); font-weight: var(--weight, 100); }
 .pinned .stages li p { opacity: var(--text, 0); }
 
+/* El ladrillo que sigue al mouse; sobre un enlace crece y se vuelve transparente */
+.cursor { position: fixed; top: 0; left: 0; z-index: 10; width: 56px; height: 56px; margin: -28px 0 0 -28px; color: var(--color-accent); pointer-events: none; opacity: 0; transition: opacity var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.cursor.on { opacity: 1; }
+.cursor.light { color: var(--color-paper); }
+.cursor::before { content: ""; position: absolute; inset: 0; background: currentColor; transform: scale(0.25); transition: transform 300ms var(--ease-out), opacity var(--dur-short) var(--ease-out); }
+.cursor.link::before { transform: none; opacity: 0.18; }
+.cursor.over-btn::before { opacity: 0; }
+
 /* Títulos que suben desde atrás de una línea */
 .rise { overflow: clip; padding-bottom: 0.2em; margin-bottom: -0.2em; }
 .rise > span { display: block; }
