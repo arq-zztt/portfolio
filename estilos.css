@@ -1,38 +1,38 @@
 /* Hallmark · shape: Line to mass · genre: editorial · theme: custom · redesign: full · job: hire · idea: "The lettering gains weight the way a project does, from a drawn line to a built wall" · vibe: "plain, structural, sure of its weight"
- * paper: oklch(95% 0.003 40) · accent: oklch(41% 0.115 32) · display: Archivo · body: Archivo · hero: the name of the work in two lines, thin above and heavy below · nav: name and three links · footer: the email set large on ink · imagery: none yet, photographs by the owner to come · signature: type that goes from line to mass
- * axes: light/grotesk-sans/warm · posture: committed, the red oxide primer of structural steel carries the stages section · contrast: pass · fold: pass · v2.0.0 */
+ * paper: oklch(96% 0.002 262) · accent: oklch(42% 0.17 262) · display: Jost · body: Jost · hero: the name of the work in two lines, thin above and heavy below · nav: name and three links · footer: the email set large on ink · imagery: none yet, photographs by the owner to come · signature: type that goes from line to mass
+ * axes: light/geometric-sans/cool · posture: committed, a deep drawing blue carries the stages section · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E4 S4 R5 V4 · weakest: S, until her photographs arrive only the words are hers; the stages use her own terms */
 /* Hallmark · waive 38iii · one selector, .mass, the whole second line of the h1 · the change of weight between concepto and obra is the idea of the page */
 /* Hallmark · note · the owner asked for more motion than one reveal: a pinned opening scene, line-to-mass stages, section entrances, all off under reduced motion */
 /* Hallmark · dropped "Notas & Procesos", "Del concepto a la obra: coordinación BIM en proyectos residenciales", "Materialidad y atmósfera en espacios comerciales de alta rotación", notas, #notas, #, https://instagram.com, https://behance.net, https://linkedin.com, mailto:tuemail@ejemplo.com · the notes have no article yet and the links were placeholders; email and LinkedIn now point at the real ones in the README */
 
 @font-face {
-  font-family: "Archivo";
-  src: url("fonts/archivo-variable.woff") format("woff");
+  font-family: "Jost";
+  src: url("fonts/jost-variable.woff") format("woff");
   font-weight: 100 900;
   font-display: swap;
 }
 
 /* ---------- Colores, letra y medidas: se cambian acá ---------- */
 :root {
-  --color-paper: oklch(95% 0.003 40);
-  --color-paper-2: oklch(91.5% 0.004 40);
-  --color-paper-3: oklch(87.5% 0.005 40);
-  --color-ink: oklch(20% 0.012 40);
-  --color-ink-2: oklch(38% 0.012 40);
-  --color-muted: oklch(48% 0.012 40);
-  --color-rule: oklch(76% 0.006 40);
-  --color-accent: oklch(41% 0.115 32);
-  --color-accent-ink: oklch(96% 0.008 40);
+  --color-paper: oklch(96% 0.002 262);
+  --color-paper-2: oklch(92% 0.003 262);
+  --color-paper-3: oklch(88% 0.004 262);
+  --color-ink: oklch(19% 0.006 262);
+  --color-ink-2: oklch(38% 0.007 262);
+  --color-muted: oklch(48% 0.007 262);
+  --color-rule: oklch(77% 0.005 262);
+  --color-accent: oklch(42% 0.17 262); /* el color del ladrillo: cambiando este cambia todo */
+  --color-accent-ink: oklch(97% 0.004 262);
   --color-field: var(--color-accent);
-  --color-field-rule: oklch(58% 0.09 32);
-  --color-focus: oklch(44% 0.18 32);
+  --color-field-rule: color-mix(in oklab, var(--color-accent) 70%, var(--color-paper));
+  --color-focus: var(--color-accent);
 
-  --font-display: "Archivo", system-ui, sans-serif;
-  --font-body: "Archivo", system-ui, sans-serif;
+  --font-display: "Jost", system-ui, sans-serif;
+  --font-body: "Jost", system-ui, sans-serif;
 
   --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
-  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px; --space-5xl: 224px;
 
   --text-sm: 0.9375rem;
   --text-md: 1.0625rem;
@@ -45,7 +45,7 @@
   --container: 1440px;
   --gutter: 64px;
   --gap-columns: 32px;
-  --section-gap: 144px;
+  --section-gap: var(--space-5xl);
   --dur-short: 220ms;
   --dur-micro: 120ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -94,15 +94,15 @@ img { display: block; max-width: 100%; height: auto; }
 .quiet:hover { color: var(--color-accent); }
 
 /* ---------- Proyectos ---------- */
-.work { padding-block: var(--space-3xl) var(--section-gap); }
+.work { padding-block: var(--space-5xl) var(--section-gap); }
 .work > h2, .about h2 { font-size: var(--text-section); font-weight: 600; line-height: 1.08; letter-spacing: -0.025em; }
-.work > h2 { margin-bottom: var(--space-2xl); }
-.project { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); padding-block: var(--space-xl) var(--space-3xl); border-top: 1px solid var(--color-ink); }
+.work > h2 { margin-bottom: var(--space-4xl); }
+.project { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); padding-block: var(--space-2xl) var(--space-5xl); border-top: 1px solid var(--color-ink); }
 .project:last-child { padding-bottom: 0; }
 .project__name { grid-column: 1 / 8; }
 .project h3 { font-size: var(--text-name); font-weight: 850; line-height: 0.95; letter-spacing: -0.04em; }
-.project__name p { margin-top: var(--space-md); font-size: var(--text-lead); line-height: 1.35; }
-.project__text { grid-column: 8 / 13; display: grid; gap: var(--space-lg); align-content: start; }
+.project__name p { margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.35; }
+.project__text { grid-column: 8 / 13; display: grid; gap: var(--space-xl); align-content: start; }
 .project__text p { max-width: 52ch; }
 .project__text li { font-weight: 600; }
 /* La foto ocupa todo el ancho; se agrega en index.html */
@@ -123,17 +123,17 @@ img { display: block; max-width: 100%; height: auto; }
 .stages li:nth-child(4) h3 { font-weight: 850; }
 
 /* ---------- Sobre mí ---------- */
-.about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); padding-block: var(--section-gap); }
+.about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-4xl) var(--gap-columns); padding-block: var(--section-gap); }
 .about h2 { grid-column: 1 / 8; }
 .about > p { grid-column: 8 / 13; max-width: 52ch; }
 .tools { grid-column: 1 / -1; width: 100%; border-collapse: collapse; text-align: left; }
-.tools th, .tools td { padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); font-size: var(--text-lead); line-height: 1.35; vertical-align: top; }
+.tools th, .tools td { padding-block: var(--space-xl); border-top: 1px solid var(--color-rule); font-size: var(--text-lead); line-height: 1.35; vertical-align: top; }
 .tools th { width: 41.5%; padding-right: var(--space-lg); font-weight: 600; }
 
 /* ---------- Contacto ---------- */
-.contact { background: var(--color-ink); color: var(--color-paper); padding-block: var(--space-3xl) var(--space-xl); }
+.contact { background: var(--color-ink); color: var(--color-paper); padding-block: var(--space-4xl) var(--space-xl); }
 .contact h2 { font-size: var(--text-section); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; }
-.contact__mail { display: inline-block; margin-block: var(--space-xl) var(--space-3xl); font-size: var(--text-mail); font-weight: 850; line-height: 1.1; letter-spacing: -0.035em; text-decoration-thickness: 2px; text-underline-offset: 0.14em; white-space: nowrap; }
+.contact__mail { display: inline-block; font-variant-ligatures: none; margin-block: var(--space-2xl) var(--space-4xl); font-size: var(--text-mail); font-weight: 850; line-height: 1.1; letter-spacing: -0.035em; text-decoration-thickness: 2px; text-underline-offset: 0.14em; white-space: nowrap; }
 .contact__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); }
 .contact__foot a { display: inline-flex; align-items: center; min-height: 44px; }
 .contact a:hover { color: var(--color-rule); }
@@ -167,7 +167,7 @@ html.pinned { scroll-padding-top: 0; }
 /* Títulos que suben desde atrás de una línea */
 .rise { overflow: clip; padding-bottom: 0.2em; margin-bottom: -0.2em; }
 .rise > span { display: block; }
-.work > h2.rise { margin-bottom: var(--space-2xl); }
+.work > h2.rise { margin-bottom: var(--space-4xl); }
 .js .rise > span { transform: translateY(125%); transition: transform 900ms var(--ease-out); }
 .js .seen .rise > span, .js .rise.seen > span { transform: none; }
 
@@ -195,21 +195,21 @@ html.pinned { scroll-padding-top: 0; }
 
 /* ---------- Pantallas chicas ---------- */
 @media (max-width: 60rem) {
-  :root { --gutter: 24px; --section-gap: 96px; }
+  :root { --gutter: 32px; --space-5xl: 160px; --space-4xl: 112px; }
   .project__name, .project__text, .stages h3, .stages p, .about h2, .about > p { grid-column: 1 / -1; }
   .stages li { padding-block: var(--space-lg); }
-  .about { gap: var(--space-lg); }
+  .about { gap: var(--space-xl) var(--gap-columns); }
   .tools { margin-top: var(--space-lg); }
 }
 @media (max-width: 40rem) {
-  :root { --gutter: 16px; --section-gap: 80px; --gap-columns: 16px; }
+  :root { --gutter: 20px; --gap-columns: 16px; --space-5xl: 128px; --space-4xl: 80px; }
   .top { flex-wrap: wrap; gap: 0 var(--space-lg); padding-top: var(--space-sm); }
   .top__links { gap: var(--space-lg); }
   .hero { min-height: 0; gap: var(--space-xl); }
   .hero__foot { flex-direction: column; align-items: flex-start; gap: var(--space-lg); }
-  .work, .stages, .contact { padding-top: var(--space-2xl); }
+  .stages { padding-top: var(--space-2xl); }
   .stages { padding-bottom: var(--space-2xl); }
-  .project { gap: var(--space-lg); padding-block: var(--space-lg) var(--space-2xl); }
+  .project { gap: var(--space-lg) var(--gap-columns); padding-block: var(--space-xl) var(--space-4xl); }
   .project__photo img { aspect-ratio: 4 / 5; }
   .tools th, .tools td { display: block; width: 100%; }
   .tools td { padding-top: 0; border-top: 0; }

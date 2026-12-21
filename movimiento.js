@@ -32,7 +32,7 @@
     if (!pinned) { stages.style.visibility = hero.style.visibility = ''; return; }
     // Lugar exacto del punto cuadrado de "obra."
     const ctx = document.createElement('canvas').getContext('2d'), cs = getComputedStyle(dot);
-    ctx.font = `${cs.fontWeight} ${cs.fontSize} Archivo`;
+    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const m = ctx.measureText('.'), r = dot.getBoundingClientRect(), v = view.getBoundingClientRect();
     const size = m.actualBoundingBoxRight + m.actualBoundingBoxLeft;
     const base = document.createElement('span');
@@ -107,7 +107,7 @@
   document.querySelectorAll('a[href="#metodologia"]').forEach((a) => a.addEventListener('click', (e) => {
     if (pinned) { e.preventDefault(); history.pushState(null, '', '#metodologia'); toStages(); }
   }));
-  document.fonts.load('850 100px Archivo').catch(() => {}).then(() => {
+  document.fonts.load('850 100px Jost').catch(() => {}).then(() => {
     measure();
     if (pinned && location.hash === '#metodologia') toStages();
     else if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
