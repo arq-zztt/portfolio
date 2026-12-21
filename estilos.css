@@ -1,6 +1,6 @@
 /* Hallmark · shape: Line to mass · genre: editorial · theme: custom · redesign: full · job: hire · idea: "The lettering gains weight the way a project does, from a drawn line to a built wall" · vibe: "plain, structural, sure of its weight"
- * paper: oklch(96% 0.002 262) · accent: oklch(42% 0.17 262) · display: Jost · body: Jost · hero: the name of the work in two lines, thin above and heavy below · nav: name and three links · footer: the email set large on ink · imagery: none yet, photographs by the owner to come · signature: type that goes from line to mass
- * axes: light/geometric-sans/cool · posture: committed, a deep drawing blue carries the stages section · contrast: pass · fold: pass · v2.0.0 */
+ * paper: oklch(96% 0.004 106) · accent: oklch(42% 0.078 116) · display: Jost · body: Jost · hero: the name of the work in two lines, thin above and heavy below · nav: name and three links · footer: the email set large on ink · imagery: none yet, photographs by the owner to come · signature: type that goes from line to mass
+ * axes: light/geometric-sans/chromatic-olive · posture: committed, an olive green carries the stages section · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E4 S4 R5 V4 · weakest: S, until her photographs arrive only the words are hers; the stages use her own terms */
 /* Hallmark · waive 38iii · one selector, .mass, the whole second line of the h1 · the change of weight between concepto and obra is the idea of the page */
 /* Hallmark · note · the owner asked for more motion than one reveal: a pinned opening scene, line-to-mass stages, section entrances, all off under reduced motion */
@@ -15,15 +15,15 @@
 
 /* ---------- Colores, letra y medidas: se cambian acá ---------- */
 :root {
-  --color-paper: oklch(96% 0.002 262);
-  --color-paper-2: oklch(92% 0.003 262);
-  --color-paper-3: oklch(88% 0.004 262);
-  --color-ink: oklch(19% 0.006 262);
-  --color-ink-2: oklch(38% 0.007 262);
-  --color-muted: oklch(48% 0.007 262);
-  --color-rule: oklch(77% 0.005 262);
-  --color-accent: oklch(42% 0.17 262); /* el color del ladrillo: cambiando este cambia todo */
-  --color-accent-ink: oklch(97% 0.004 262);
+  --color-paper: oklch(96% 0.004 106);
+  --color-paper-2: oklch(92% 0.003 106);
+  --color-paper-3: oklch(88% 0.004 106);
+  --color-ink: oklch(19% 0.006 106);
+  --color-ink-2: oklch(38% 0.007 106);
+  --color-muted: oklch(48% 0.007 106);
+  --color-rule: oklch(77% 0.005 106);
+  --color-accent: oklch(42% 0.078 116); /* el color del ladrillo: cambiando este cambia todo */
+  --color-accent-ink: oklch(97% 0.004 106);
   --color-field: var(--color-accent);
   --color-field-rule: color-mix(in oklab, var(--color-accent) 70%, var(--color-paper));
   --color-focus: var(--color-accent);
