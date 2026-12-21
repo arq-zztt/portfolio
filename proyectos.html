@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyectos de Camila Bazzetta</title>
+  <meta name="description" content="Viviendas, locales comerciales y reformas en los que trabajó la arquitecta Camila Bazzetta.">
+  <link rel="preload" href="fonts/jost-variable.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+  <script>try { if (sessionStorage.paso) { document.documentElement.classList.add('enter'); sessionStorage.removeItem('paso'); } } catch {}</script>
+  <script src="movimiento.js" defer></script>
+</head>
+<body>
+
+  <header class="container top">
+    <a class="top__name" href="index.html">Camila Bazzetta</a>
+    <nav class="top__links" aria-label="Principal">
+      <a href="proyectos.html" aria-current="page">Proyectos</a>
+      <a href="sobre-mi.html">Sobre mí</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container work work--page">
+      <h1 class="page-title rise"><span>Proyectos</span></h1>
+      <div class="filter" role="group" aria-label="Filtrar proyectos" hidden>
+        <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filtro="residencial" aria-pressed="false">Residencial</button>
+        <button type="button" data-filtro="comercial" aria-pressed="false">Comercial</button>
+      </div>
+      <ul class="bigs">
+        <li data-tipo="comercial">
+          <!-- FOTO: agregar data-foto="imagenes/rapanui-nordelta.jpg" al enlace y la imagen aparece en el círculo del mouse -->
+          <a class="big" href="rapanui-nordelta.html" data-ver>
+            <h2>Rapanui Nordelta</h2>
+            <span>Chocolatería y heladería</span>
+            <span class="num">2022</span>
+          </a>
+        </li>
+        <li data-tipo="residencial">
+          <!-- FOTO: agregar data-foto="imagenes/casa-nordelta-golf.jpg" al enlace y la imagen aparece en el círculo del mouse -->
+          <a class="big" href="casa-nordelta-golf.html" data-ver>
+            <h2>Casa Nordelta Golf</h2>
+            <span>Interiorismo y reforma de una casa nueva</span>
+            <span class="num">2020</span>
+          </a>
+        </li>
+        <li data-tipo="residencial">
+          <!-- FOTO: agregar data-foto="imagenes/casa-bragado.jpg" al enlace y la imagen aparece en el círculo del mouse -->
+          <a class="big" href="casa-bragado.html" data-ver>
+            <h2>Casa Bragado</h2>
+            <span>Vivienda en una planta</span>
+            <span class="num">2022</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="index">
+        <h2 class="rise"><span>Más proyectos</span></h2>
+        <table>
+          <thead><tr><th scope="col">Proyecto</th><th scope="col">Trabajo</th><th scope="col">Lugar</th><th scope="col" class="num">Año</th></tr></thead>
+          <tbody>
+            <tr data-tipo="residencial"><th scope="row"><a href="https://pilottosanguinetti.com/project/departamento-ayacucho/">Departamento Ayacucho</a></th><td>Remodelación completa</td><td></td><td class="num">2021</td></tr>
+            <tr data-tipo="comercial"><th scope="row"><a href="https://pilottosanguinetti.com/project/tridimage/">Tridimage</a></th><td>Casa convertida en oficina</td><td>Olivos</td><td class="num">2020</td></tr>
+            <tr data-tipo="residencial"><th scope="row"><a href="https://pilottosanguinetti.com/project/departamento-libertad/">Departamento Libertad</a></th><td>Remodelación completa</td><td>Recoleta</td><td class="num">2019</td></tr>
+            <tr data-tipo="residencial"><th scope="row"><a href="https://pilottosanguinetti.com/project/departamento-talcahuano/">Departamento Talcahuano</a></th><td>Interiorismo</td><td>Recoleta</td><td class="num">2018</td></tr>
+            <tr data-tipo="comercial"><th scope="row"><a href="https://pilottosanguinetti.com/project/la-pasteleria/">Es Ruiz, La Pastelería</a></th><td>Arquitectura e interiorismo</td><td>Caballito</td><td class="num">2016</td></tr>
+            <tr data-tipo="comercial"><th scope="row"><a href="https://pilottosanguinetti.com/project/cafetin/">Es Ruiz, Cafetín</a></th><td>Café</td><td>Caballito</td><td class="num">2016</td></tr>
+            <tr data-tipo="comercial"><th scope="row"><a href="https://pilottosanguinetti.com/project/matriarca/">Matriarca, Arte Nativo</a></th><td>Montaje de exposición</td><td>Palermo</td><td class="num">2016</td></tr>
+            <tr data-tipo="comercial"><th scope="row"><a href="https://pilottosanguinetti.com/project/como-en-casa/">Como en Casa</a></th><td>Renovación de locales</td><td>Recoleta</td><td class="num">2016</td></tr>
+            <tr data-tipo="residencial"><th scope="row"><a href="https://pilottosanguinetti.com/project/departamento-libertador/">Departamento Libertador</a></th><td>Reforma interior</td><td>Palermo</td><td class="num">2013</td></tr>
+            <tr data-tipo="comercial"><th scope="row"><a href="https://pilottosanguinetti.com/project/rapanui-patrimonial/">Rapanui, casas con historia</a></th><td>Restauración y adaptación</td><td>Colegiales, Recoleta, Caballito y Nueva Córdoba</td><td class="num"></td></tr>
+            <tr data-tipo="comercial"><th scope="row"><a href="https://pilottosanguinetti.com/comercial-rapanui-caba/">Rapanui en Buenos Aires</a></th><td>Locales comerciales</td><td>Barrio Norte, Devoto, Palermo y Plaza San Martín</td><td class="num"></td></tr>
+            <tr data-tipo="comercial"><th scope="row"><a href="https://pilottosanguinetti.com/comercial-rapanui-2/">Rapanui en otras ciudades</a></th><td>Locales comerciales</td><td>Lomitas, Pinamar y Bariloche</td><td class="num"></td></tr>
+          </tbody>
+        </table>
+        <p class="index__credit">Todos son proyectos del estudio <a href="https://pilottosanguinetti.com/">Pilotto Sanguinetti</a>, donde trabajé como arquitecta.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <span>© 2026 Camila Bazzetta</span>
+      <a href="mailto:camilabazzetta@gmail.com">camilabazzetta@gmail.com</a>
+      <a href="https://ar.linkedin.com/in/camilabazzetta">LinkedIn</a>
+    </div>
+  </footer>
+
+</body>
+</html>

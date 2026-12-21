@@ -7,16 +7,17 @@
   <meta name="description" content="Camila Bazzetta, arquitecta. Arquitectura, interiorismo y dirección de obra para viviendas y locales comerciales.">
   <link rel="preload" href="fonts/jost-variable.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="estilos.css">
+  <script>try { if (sessionStorage.paso) { document.documentElement.classList.add('enter'); sessionStorage.removeItem('paso'); } } catch {}</script>
   <script src="movimiento.js" defer></script>
 </head>
 <body>
 
   <header class="container top">
-    <a class="top__name" href="#inicio">Camila Bazzetta</a>
+    <a class="top__name" href="index.html">Camila Bazzetta</a>
     <nav class="top__links" aria-label="Principal">
-      <a href="#proyectos">Proyectos</a>
-      <a href="#metodologia">Enfoque</a>
-      <a href="#contacto">Contacto</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="sobre-mi.html">Sobre mí</a>
+      <a href="contacto.html">Contacto</a>
     </nav>
   </header>
 
@@ -29,8 +30,8 @@
       <div class="hero__foot">
         <p>Arquitectura, interiorismo y dirección de obra para viviendas y locales comerciales.</p>
         <div class="hero__actions">
-          <a class="btn" href="mailto:camilabazzetta@gmail.com">Escribime</a>
-          <a class="quiet" href="#proyectos">Ver proyectos</a>
+          <a class="btn" href="contacto.html">Escribime</a>
+          <a class="quiet" href="proyectos.html">Ver proyectos</a>
         </div>
       </div>
     </section>
@@ -49,122 +50,43 @@
       </div>
     </div>
 
-    <section class="container work" id="proyectos">
-      <h2 class="rise"><span>Proyectos y obra</span></h2>
-
-      <article class="project">
-        <!-- FOTO: subir la imagen a la carpeta "imagenes" y quitar las marcas de comentario de este bloque.
-        <figure class="project__photo">
-          <img src="imagenes/rapanui-nordelta.jpg" width="1920" height="1080" alt="Describir qué se ve en la foto">
-          <figcaption>Foto: nombre de quien la sacó</figcaption>
-        </figure>
-        -->
-        <div class="project__name">
-          <h3 class="rise"><span>Rapanui Nordelta</span></h3>
-          <p>Chocolatería y heladería</p>
-        </div>
-        <div class="project__text">
-          <p>Tres locales de hormigón a la vista, unidos en uno solo de doble altura. Un mostrador espejado ordena el espacio y una pasarela lleva a la terraza.</p>
-          <dl>
-            <div><dt>Lugar</dt><dd>Tigre, Buenos Aires</dd></div>
-            <div><dt>Año</dt><dd>2022</dd></div>
-            <div><dt>Superficie</dt><dd>400 m²</dd></div>
-          </dl>
-        </div>
-      </article>
-
-      <article class="project">
-        <!-- FOTO: subir la imagen a la carpeta "imagenes" y quitar las marcas de comentario de este bloque.
-        <figure class="project__photo">
-          <img src="imagenes/casa-nordelta-golf.jpg" width="1920" height="1080" alt="Describir qué se ve en la foto">
-          <figcaption>Foto: nombre de quien la sacó</figcaption>
-        </figure>
-        -->
-        <div class="project__name">
-          <h3 class="rise"><span>Casa Nordelta Golf</span></h3>
-          <p>Interiorismo y reforma de una casa nueva</p>
-        </div>
-        <div class="project__text">
-          <p>Una casa recién construida, entre la laguna y el golf, que había que volver habitable. Se corrigieron los recorridos y se sumaron una bodega con bar, un deck con muelle y una ventana en volumen sobre la pileta.</p>
-          <dl>
-            <div><dt>Lugar</dt><dd>Nordelta</dd></div>
-            <div><dt>Año</dt><dd>2020</dd></div>
-            <div><dt>Superficie</dt><dd>700 m² cubiertos, 200 m² semicubiertos</dd></div>
-          </dl>
-        </div>
-      </article>
-
-      <article class="project">
-        <!-- FOTO: subir la imagen a la carpeta "imagenes" y quitar las marcas de comentario de este bloque.
-        <figure class="project__photo">
-          <img src="imagenes/casa-bragado.jpg" width="1920" height="1080" alt="Describir qué se ve en la foto">
-          <figcaption>Foto: nombre de quien la sacó</figcaption>
-        </figure>
-        -->
-        <div class="project__name">
-          <h3 class="rise"><span>Casa Bragado</span></h3>
-          <p>Vivienda en una planta</p>
-        </div>
-        <div class="project__text">
-          <p>Dos volúmenes de techos inclinados, uno para dormir y otro para reunirse. Los une un paso de hormigón que termina en una galería frente a la laguna.</p>
-          <dl>
-            <div><dt>Lugar</dt><dd>Bragado</dd></div>
-            <div><dt>Año</dt><dd>2022</dd></div>
-            <div><dt>Superficie</dt><dd>315 m² cubiertos, 105 m² semicubiertos</dd></div>
-          </dl>
-        </div>
-      </article>
-
-      <div class="index">
-        <h3 class="rise"><span>Más proyectos</span></h3>
-        <table>
-          <thead><tr><th scope="col">Proyecto</th><th scope="col">Trabajo</th><th scope="col">Lugar</th><th scope="col" class="num">Año</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><a href="https://pilottosanguinetti.com/project/departamento-ayacucho/">Departamento Ayacucho</a></th><td>Remodelación completa</td><td></td><td class="num">2021</td></tr>
-            <tr><th scope="row"><a href="https://pilottosanguinetti.com/project/tridimage/">Tridimage</a></th><td>Casa convertida en oficina</td><td>Olivos</td><td class="num">2020</td></tr>
-            <tr><th scope="row"><a href="https://pilottosanguinetti.com/project/departamento-libertad/">Departamento Libertad</a></th><td>Remodelación completa</td><td>Recoleta</td><td class="num">2019</td></tr>
-            <tr><th scope="row"><a href="https://pilottosanguinetti.com/project/departamento-talcahuano/">Departamento Talcahuano</a></th><td>Interiorismo</td><td>Recoleta</td><td class="num">2018</td></tr>
-            <tr><th scope="row"><a href="https://pilottosanguinetti.com/project/la-pasteleria/">Es Ruiz, La Pastelería</a></th><td>Arquitectura e interiorismo</td><td>Caballito</td><td class="num">2016</td></tr>
-            <tr><th scope="row"><a href="https://pilottosanguinetti.com/project/cafetin/">Es Ruiz, Cafetín</a></th><td>Café</td><td>Caballito</td><td class="num">2016</td></tr>
-            <tr><th scope="row"><a href="https://pilottosanguinetti.com/project/matriarca/">Matriarca, Arte Nativo</a></th><td>Montaje de exposición</td><td>Palermo</td><td class="num">2016</td></tr>
-            <tr><th scope="row"><a href="https://pilottosanguinetti.com/project/como-en-casa/">Como en Casa</a></th><td>Renovación de locales</td><td>Recoleta</td><td class="num">2016</td></tr>
-            <tr><th scope="row"><a href="https://pilottosanguinetti.com/project/departamento-libertador/">Departamento Libertador</a></th><td>Reforma interior</td><td>Palermo</td><td class="num">2013</td></tr>
-            <tr><th scope="row"><a href="https://pilottosanguinetti.com/project/rapanui-patrimonial/">Rapanui, casas con historia</a></th><td>Restauración y adaptación</td><td>Colegiales, Recoleta, Caballito y Nueva Córdoba</td><td class="num"></td></tr>
-            <tr><th scope="row"><a href="https://pilottosanguinetti.com/comercial-rapanui-caba/">Rapanui en Buenos Aires</a></th><td>Locales comerciales</td><td>Barrio Norte, Devoto, Palermo y Plaza San Martín</td><td class="num"></td></tr>
-            <tr><th scope="row"><a href="https://pilottosanguinetti.com/comercial-rapanui-2/">Rapanui en otras ciudades</a></th><td>Locales comerciales</td><td>Lomitas, Pinamar y Bariloche</td><td class="num"></td></tr>
-          </tbody>
-        </table>
-        <p class="index__credit">Todos son proyectos del estudio <a href="https://pilottosanguinetti.com/">Pilotto Sanguinetti</a>, donde trabajé como arquitecta.</p>
-      </div>
+    <section class="container work">
+      <h2 class="rise"><span>Proyectos destacados</span></h2>
+      <ul class="bigs">
+        <li data-tipo="comercial">
+          <!-- FOTO: agregar data-foto="imagenes/rapanui-nordelta.jpg" al enlace y la imagen aparece en el círculo del mouse -->
+          <a class="big" href="rapanui-nordelta.html" data-ver>
+            <h3>Rapanui Nordelta</h3>
+            <span>Chocolatería y heladería</span>
+            <span class="num">2022</span>
+          </a>
+        </li>
+        <li data-tipo="residencial">
+          <!-- FOTO: agregar data-foto="imagenes/casa-nordelta-golf.jpg" al enlace y la imagen aparece en el círculo del mouse -->
+          <a class="big" href="casa-nordelta-golf.html" data-ver>
+            <h3>Casa Nordelta Golf</h3>
+            <span>Interiorismo y reforma de una casa nueva</span>
+            <span class="num">2020</span>
+          </a>
+        </li>
+        <li data-tipo="residencial">
+          <!-- FOTO: agregar data-foto="imagenes/casa-bragado.jpg" al enlace y la imagen aparece en el círculo del mouse -->
+          <a class="big" href="casa-bragado.html" data-ver>
+            <h3>Casa Bragado</h3>
+            <span>Vivienda en una planta</span>
+            <span class="num">2022</span>
+          </a>
+        </li>
+      </ul>
+      <a class="btn" href="proyectos.html">Ver todos los proyectos</a>
     </section>
-
-    <section class="container about" id="sobre-mi">
-      <h2 class="rise"><span>De punta a punta, en trato directo con el cliente</span></h2>
-      <img class="portrait" src="imagenes/camila-bazzetta.jpg" width="400" height="400" loading="lazy" alt="Camila Bazzetta sonriendo, con cañas de bambú detrás">
-      <p>Soy arquitecta, especializada en diseño integral, interiorismo y desarrollo de obra. Trabajo con flujos digitales avanzados para que cada propuesta se entienda antes de construirse.</p>
-      <table class="tools">
-        <tbody>
-          <tr><th scope="row">BIM y CAD</th><td>Revit, Archicad, AutoCAD</td></tr>
-          <tr><th scope="row">Modelado 3D y render</th><td>SketchUp, Rhino, D5 Render, Enscape, V-Ray, Lumion</td></tr>
-          <tr><th scope="row">Postproducción y gráfica</th><td>Adobe Creative Suite</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- NOTAS: la sección vuelve cuando haya artículos publicados.
-      Dic 2026: Del concepto a la obra: coordinación BIM en proyectos residenciales
-      Nov 2026: Materialidad y atmósfera en espacios comerciales de alta rotación
-    -->
   </main>
 
-  <footer class="contact" id="contacto">
+  <footer class="foot">
     <div class="container">
-      <h2 class="rise"><span>¿Tenés un proyecto? Escribime.</span></h2>
-      <a class="contact__mail" href="mailto:camilabazzetta@gmail.com">camilabazzetta@gmail.com</a>
-      <div class="contact__foot">
-        <span>© 2026 Camila Bazzetta</span>
-        <a href="https://ar.linkedin.com/in/camilabazzetta">LinkedIn</a>
-      </div>
+      <span>© 2026 Camila Bazzetta</span>
+      <a href="mailto:camilabazzetta@gmail.com">camilabazzetta@gmail.com</a>
+      <a href="https://ar.linkedin.com/in/camilabazzetta">LinkedIn</a>
     </div>
   </footer>
 

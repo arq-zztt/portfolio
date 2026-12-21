@@ -1,21 +1,52 @@
 // Movimiento de la página. Sin este archivo el sitio funciona igual, pero quieto.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const root = document.documentElement;
   const $ = (q) => document.querySelector(q);
+
+  // Filtro de proyectos
+  const filter = $('.filter');
+  if (filter) {
+    filter.hidden = false;
+    filter.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      filter.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      document.querySelectorAll('[data-tipo]').forEach((el) => {
+        el.hidden = b.dataset.filtro !== 'todos' && el.dataset.tipo !== b.dataset.filtro;
+        el.classList.add('seen');
+      });
+    });
+  }
+
+  // Copiar el email
+  const copy = $('[data-copiar]');
+  if (copy && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(copy.dataset.copiar); copy.textContent = 'Email copiado'; }
+      catch { copy.textContent = 'No se pudo copiar'; }
+      setTimeout(() => { copy.textContent = 'Copiar email'; }, 2000);
+    });
+  }
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('enter'); return; }
   root.classList.add('js');
 
   // 1. Lo que aparece una sola vez al entrar en pantalla
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -15% 0px' });
-  document.querySelectorAll('.work > h2, .project, .index h3, .index tbody tr, .about, .tools, .contact h2, .contact__mail').forEach((el) => io.observe(el));
+  document.querySelectorAll('.rise, .bigs li, .index tbody tr, .case__photo, .case__lead, .points li, .about, .tools, .contact__mail').forEach((el) => io.observe(el));
   // Al final de la página ya no queda más para bajar: se muestra todo
   const showEnd = () => {
-    if (innerHeight + scrollY >= root.scrollHeight - 4) document.querySelectorAll('.contact h2, .contact__mail').forEach((el) => el.classList.add('seen'));
+    if (innerHeight + scrollY >= root.scrollHeight - 4) document.querySelectorAll('.rise, .points li, .index tbody tr').forEach((el) => el.classList.add('seen'));
   };
 
-  // 2. La escena fija del comienzo
+  addEventListener('scroll', showEnd, { passive: true });
+  addEventListener('load', showEnd);
+
+  // 2. La escena fija del comienzo (solo en la portada)
+  if ($('.scene')) {
   const scene = $('.scene'), view = $('.scene__view'), hero = $('.hero'), circle = $('.dot'), stages = $('.stages');
   const rows = [...stages.querySelectorAll('li')], title = stages.querySelector('h2');
   const dot = $('.mass').lastElementChild;
@@ -74,18 +105,26 @@
   addEventListener('resize', () => { if (innerWidth !== width || innerWidth > 800) { width = innerWidth; measure(); } });
   width = innerWidth;
 
+  document.fonts.load('850 100px Jost').catch(() => {}).then(measure);
+  }
+
   // 3. El círculo que sigue al mouse (solo con mouse; el cursor normal se sigue viendo)
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const c = document.createElement('div');
     c.className = 'cursor';
     c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = '<span>Ver</span>';
     document.body.append(c);
     let mx = 0, my = 0, x = 0, y = 0, last = 0, running = false;
     const look = () => {
       const el = document.elementFromPoint(mx, my);
       c.classList.toggle('link', !!el?.closest('a, button'));
-      c.classList.toggle('over-btn', !!el?.closest('.btn'));
-      c.classList.toggle('light', !!el?.closest('.stages, .contact, .dot'));
+      const ver = el?.closest('[data-ver]');
+      c.classList.toggle('view', !!ver);
+      c.classList.toggle('photo', !!ver?.dataset.foto);
+      if (ver?.dataset.foto) c.style.setProperty('--foto', `url("${new URL(ver.dataset.foto, location.href)}")`);
+      c.classList.toggle('over-btn', !!el?.closest('.btn, .filter button, .copy'));
+      c.classList.toggle('light', !!el?.closest('.stages, .contact, .dot, .case__head, .next, .dark'));
     };
     const follow = (now) => {
       const f = 1 - Math.exp(-Math.min(now - last, 50) / 90); // mismo retraso en cualquier pantalla
@@ -105,14 +144,29 @@
     root.addEventListener('pointerleave', () => c.classList.remove('on'));
   }
 
-  // "Enfoque" lleva al momento en que las etapas ya están construidas
-  const toStages = () => scrollTo(0, scrollY + scene.getBoundingClientRect().top + innerHeight * (START + 0.1 + STEP * 4));
-  document.querySelectorAll('a[href="#metodologia"]').forEach((a) => a.addEventListener('click', (e) => {
-    if (pinned) { e.preventDefault(); history.pushState(null, '', '#metodologia'); toStages(); }
-  }));
-  document.fonts.load('850 100px Jost').catch(() => {}).then(() => {
-    measure();
-    if (pinned && location.hash === '#metodologia') toStages();
-    else if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  // 4. El paso de una página a otra
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !/^(https?|file):$/.test(url.protocol) || url.pathname === location.pathname) return;
+    e.preventDefault();
+    const r = a.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+    const v = document.createElement('div');
+    v.className = 'veil';
+    v.style.setProperty('--x', `${x}px`);
+    v.style.setProperty('--y', `${y}px`);
+    v.style.setProperty('--far', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 2}px`);
+    document.body.append(v);
+    v.offsetWidth;
+    v.classList.add('full');
+    try { sessionStorage.paso = '1'; } catch {}
+    setTimeout(() => { location.href = url.href; }, 490);
+  });
+  // Al volver con el botón "atrás", se saca el círculo que quedó puesto
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    document.querySelectorAll('.veil').forEach((v) => v.remove());
+    try { sessionStorage.removeItem('paso'); } catch {}
   });
 })();
