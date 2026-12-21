@@ -9,7 +9,7 @@
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -15% 0px' });
-  document.querySelectorAll('.work > h2, .project, .about, .tools, .contact h2, .contact__mail').forEach((el) => io.observe(el));
+  document.querySelectorAll('.work > h2, .project, .index h3, .index tbody tr, .about, .tools, .contact h2, .contact__mail').forEach((el) => io.observe(el));
   // Al final de la página ya no queda más para bajar: se muestra todo
   const showEnd = () => {
     if (innerHeight + scrollY >= root.scrollHeight - 4) document.querySelectorAll('.contact h2, .contact__mail').forEach((el) => el.classList.add('seen'));
