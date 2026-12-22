@@ -1,6 +1,6 @@
 /* Hallmark · shape: Line to mass · genre: editorial · theme: custom · redesign: full · job: hire · idea: "The lettering gains weight the way a project does, from a drawn line to a built wall" · vibe: "plain, structural, sure of its weight"
- * paper: #f3fbfd · accent: #0077b6 · display: Jost · body: Jost · hero: the name of the work in two lines, thin above and heavy below · nav: name and three links · footer: the email set large on ink · imagery: her own portrait, project photographs to come from the studio · signature: type that goes from line to mass
- * axes: light/geometric-sans/cool · posture: committed, a French blue carries the stages section · contrast: pass · fold: pass · v2.0.0 */
+ * paper: #e0e1dd · accent: #415a77 · display: Jost · body: Jost · hero: the name of the work in two lines, thin above and heavy below · nav: name and three links · footer: the email set large on ink · imagery: her own portrait, project photographs to come from the studio · signature: type that goes from line to mass
+ * axes: light/geometric-sans/cool · posture: committed, a prussian blue carries the stages section · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E4 S4 R5 V4 · weakest: S, until her photographs arrive only the words are hers; the stages use her own terms */
 /* Hallmark · waive 38iii · one selector, .mass, the whole second line of the h1 · the change of weight between concepto and obra is the idea of the page */
 /* Hallmark · note · the owner asked for more motion than one reveal: a pinned opening scene, line-to-mass stages, section entrances, all off under reduced motion */
@@ -17,30 +17,27 @@
 /* ---------- Colores, letra y medidas: se cambian acá ---------- */
 :root {
   /* La paleta */
-  --deep-twilight: #03045e;
-  --french-blue: #023e8a;
-  --bright-teal: #0077b6;
-  --blue-green: #0096c7;
-  --turquoise: #00b4d8;
-  --sky-aqua: #48cae4;
-  --frosted: #90e0ef;
-  --frosted-2: #ade8f4;
-  --light-cyan: #caf0f8;
+  --ink-black: #0d1b2a;
+  --prussian-blue: #1b263b;
+  --dusk-blue: #415a77;
+  --dusty-denim: #778da9;
+  --alabaster-grey: #e0e1dd;
 
   /* Dónde va cada color */
-  --color-paper: #f3fbfd;                  /* fondo: Light Cyan muy aclarado */
-  --color-paper-2: var(--light-cyan);
-  --color-paper-3: var(--frosted-2);
-  --color-ink: var(--deep-twilight);       /* textos y títulos fuertes */
-  --color-ink-2: var(--french-blue);       /* nombres de proyectos y subtítulos */
-  --color-muted: #006ba4;                  /* datos y textos chicos: Bright Teal apenas más oscuro */
-  --color-rule: var(--frosted);            /* líneas */
-  --color-accent: var(--bright-teal);      /* enlaces activos y al pasar el mouse */
-  --color-accent-ink: var(--light-cyan);
-  --color-point: var(--turquoise);         /* el punto de la portada y el del mouse */
-  --color-field: var(--french-blue);       /* fondos de color */
-  --color-field-rule: color-mix(in oklab, var(--color-field) 60%, var(--light-cyan));
-  --color-focus: var(--bright-teal);
+  --color-paper: var(--alabaster-grey);    /* fondo */
+  --color-paper-2: color-mix(in oklab, var(--alabaster-grey) 90%, var(--dusty-denim));
+  --color-paper-3: color-mix(in oklab, var(--alabaster-grey) 80%, var(--dusty-denim));
+  --color-ink: var(--ink-black);           /* textos y títulos fuertes */
+  --color-ink-2: var(--prussian-blue);     /* nombres de proyectos y subtítulos */
+  --color-muted: var(--dusk-blue);         /* datos y textos chicos */
+  --color-rule: color-mix(in oklab, var(--dusty-denim) 60%, var(--alabaster-grey)); /* líneas */
+  --color-accent: var(--dusk-blue);        /* enlaces activos y al pasar el mouse */
+  --color-accent-ink: var(--alabaster-grey);
+  --color-point: var(--dusty-denim);       /* el punto de la portada y el del mouse */
+  --color-field: var(--prussian-blue);     /* fondos de color */
+  --color-field-rule: var(--dusk-blue);
+  --color-field-soft: color-mix(in oklab, var(--dusty-denim) 65%, var(--alabaster-grey)); /* textos secundarios sobre fondo oscuro */
+  --color-focus: var(--dusk-blue);
 
   --font-display: "Jost", system-ui, sans-serif;
   --font-body: "Jost", system-ui, sans-serif;
@@ -211,25 +208,24 @@ img { display: block; max-width: 100%; height: auto; }
 .foot a:hover { color: var(--color-accent); }
 
 /* ---------- Color de las tipografías ---------- */
-/* Del celeste al azul profundo: el color acompaña el paso del concepto a la obra */
-.hero h1 { color: var(--bright-teal); }
-.mass { color: var(--deep-twilight); }
+/* El tono acompaña el paso del concepto a la obra: de suave a pleno */
+.hero h1 { color: var(--color-muted); }
+.mass { color: var(--color-ink); }
 .punto { color: var(--color-point); }
 .hero__foot p, .big h2, .big h3, .case__lead, .about > p, .index h2, .work > h2 { color: var(--color-ink-2); }
 .big span, .index tbody td, .tools td, .project dd { color: var(--color-muted); }
 .index tbody th, .tools th, .points h2 { color: var(--color-ink-2); }
-.btn { background: var(--color-ink-2); color: var(--light-cyan); }
-.btn:hover { background: var(--color-ink); color: var(--light-cyan); }
+.btn { background: var(--color-ink-2); color: var(--color-paper); }
+.btn:hover { background: var(--color-accent); color: var(--color-paper); }
 .filter button { color: var(--color-ink-2); }
-.filter button[aria-pressed="true"] { border-color: var(--color-ink-2); background: var(--color-ink-2); color: var(--light-cyan); }
-.stages h2, .stages p { color: var(--light-cyan); }
-.stages li:nth-child(1) h3 { color: var(--sky-aqua); }
-.stages li:nth-child(2) h3 { color: var(--frosted); }
-.stages li:nth-child(3) h3 { color: var(--frosted-2); }
-.stages li:nth-child(4) h3 { color: var(--light-cyan); }
-.case__head p, .next span span { color: var(--frosted); }
-.next, .contact, .dark { color: var(--light-cyan); }
-.contact__mail, .next strong { color: var(--sky-aqua); }
+.filter button[aria-pressed="true"] { border-color: var(--color-ink-2); background: var(--color-ink-2); color: var(--color-paper); }
+.stages h2, .stages p { color: var(--color-paper); }
+.stages li:nth-child(1) h3 { color: var(--dusty-denim); }
+.stages li:nth-child(2) h3 { color: var(--color-field-soft); }
+.stages li:nth-child(3) h3 { color: var(--color-paper-3); }
+.stages li:nth-child(4) h3 { color: var(--color-paper); }
+.case__head p, .next span span, .contact h1 { color: var(--color-field-soft); }
+.next, .contact, .dark, .contact__mail, .next strong { color: var(--color-paper); }
 
 /* ---------- Movimiento ----------
    Un solo gesto fuerte (el círculo de la portada) y una sola entrada suave para todo lo demás.
@@ -255,7 +251,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* El punto que sigue al mouse; con data-foto en un proyecto, muestra la foto */
 .cursor { position: fixed; top: 0; left: 0; z-index: 10; color: var(--color-point); pointer-events: none; opacity: 0; transition: opacity var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
 .cursor.on { opacity: 1; }
-.cursor.light { color: var(--sky-aqua); }
+.cursor.light { color: var(--color-field-soft); }
 .cursor.over-btn { opacity: 0; }
 .cursor::before { content: ""; position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: currentColor; }
 .cursor span { position: absolute; width: 320px; height: 220px; margin: -110px 0 0 var(--space-lg); background: center / cover; opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
