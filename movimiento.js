@@ -33,7 +33,7 @@
   root.classList.add('js');
 
   // 1. Una sola entrada suave, la primera vez que algo se ve
-  const items = document.querySelectorAll('.rise, .bigs li, .index table, .case__photo, .case__lead, .case__body dl, .points, .portrait, .about > p, .tools');
+  const items = document.querySelectorAll('.rise, .bigs li, .index table, .case__photo, .case__lead, .case__body dl, .case__text, .portrait, .about > p, .tools');
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -8% 0px' });
@@ -49,7 +49,7 @@
   if ($('.scene')) {
   const scene = $('.scene'), view = $('.scene__view'), hero = $('.hero'), circle = $('.dot'), stages = $('.stages');
   const rows = [...stages.querySelectorAll('li')], title = stages.querySelector('h2');
-  const dot = $('.punto'), face = $('.hero__face');
+  const dot = $('.punto');
   const clamp = (n) => Math.min(1, Math.max(0, n));
   const inOut = (t) => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
   const FLOOD = 0.8, START = 0.8, STEP = 0.24; // en pantallas de scroll
@@ -84,8 +84,6 @@
 
   function draw() {
     queued = false;
-    // La foto se desliza dentro de su marco mientras se baja
-    face.style.setProperty('--shift', clamp(scrollY / (innerHeight * 0.7)));
     if (!pinned) return;
     const p = -scene.getBoundingClientRect().top / innerHeight;
     const k = inOut(clamp(p / FLOOD));
@@ -112,13 +110,14 @@
     const c = document.createElement('div');
     c.className = 'cursor';
     c.setAttribute('aria-hidden', 'true');
-    c.innerHTML = '<span></span>';
+    c.innerHTML = '<span></span><b>Ver<br>proyecto</b>';
     document.body.append(c);
     let mx = 0, my = 0, x = 0, y = 0, last = 0, running = false;
     const look = () => {
       const el = document.elementFromPoint(mx, my);
       const foto = el?.closest('[data-foto]')?.dataset.foto;
       c.classList.toggle('photo', !!foto);
+      c.classList.toggle('ver', !foto && !!el?.closest('.big, .next'));
       if (foto) c.firstElementChild.style.backgroundImage = `url("${foto}")`;
       c.classList.toggle('over-btn', !!el?.closest('.btn, .filter button, .copy'));
       c.classList.toggle('light', !!el?.closest('.stages, .contact, .dot, .case__head, .next, .dark'));
