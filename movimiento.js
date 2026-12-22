@@ -49,7 +49,7 @@
   if ($('.scene')) {
   const scene = $('.scene'), view = $('.scene__view'), hero = $('.hero'), circle = $('.dot'), stages = $('.stages');
   const rows = [...stages.querySelectorAll('li')], title = stages.querySelector('h2');
-  const dot = $('.punto');
+  const dot = $('.punto'), face = $('.hero__face');
   const clamp = (n) => Math.min(1, Math.max(0, n));
   const inOut = (t) => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
   const FLOOD = 0.8, START = 0.8, STEP = 0.24; // en pantallas de scroll
@@ -84,6 +84,8 @@
 
   function draw() {
     queued = false;
+    // La foto se desliza dentro de su marco mientras se baja
+    face.style.setProperty('--shift', clamp(scrollY / (innerHeight * 0.7)));
     if (!pinned) return;
     const p = -scene.getBoundingClientRect().top / innerHeight;
     const k = inOut(clamp(p / FLOOD));
