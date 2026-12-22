@@ -57,6 +57,7 @@
   --text-mail: clamp(1.3rem, 5.6vw, 5.5rem);
 
   --radius-photo: 24px;   /* bordes de tu foto */
+  --shadow-photo-up: 0 4px 10px rgb(13 27 42 / 0.08), 0 44px 72px -14px rgb(13 27 42 / 0.45); /* al levantarse */
   --shadow-photo: 0 2px 6px rgb(13 27 42 / 0.10), 0 28px 56px -12px rgb(13 27 42 / 0.38);
 
   --container: 1440px;
@@ -255,11 +256,17 @@ img { display: block; max-width: 100%; height: auto; }
 .js .reveal.seen { opacity: 1; transform: none; }
 
 /* La foto: se descubre de abajo hacia arriba y, en la portada, se desliza apenas dentro del marco al bajar */
-.js .hero__face { animation: descubrir 900ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both, flotar 4s ease-in-out 1100ms infinite alternate; }
+.js .hero__face { animation: descubrir 900ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both; }
 .js .hero__face img { transform: scale(1.12) translateY(calc(var(--shift, 0) * 5% - 2.5%)); }
 /* El recorte va 90px más allá de la foto para no cortar la sombra */
 @keyframes descubrir { from { clip-path: inset(100% -90px -90px -90px); } to { clip-path: inset(-90px); } }
-@keyframes flotar { to { transform: translateY(-10px); } }
+/* Con el mouse encima de la foto o del texto, los dos se levantan juntos */
+.hero__face { transition: transform 450ms var(--ease-out), box-shadow 450ms var(--ease-out); }
+.hero__me p { transition: transform 450ms var(--ease-out) 40ms; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero__me:hover .hero__face { transform: translateY(-14px); box-shadow: var(--shadow-photo-up); }
+  .hero__me:hover p { transform: translateY(-8px); }
+}
 .js .portrait.reveal { opacity: 1; transform: none; clip-path: inset(100% -90px -90px -90px); transition: clip-path 900ms cubic-bezier(0.65, 0, 0.35, 1); }
 .js .portrait.reveal.seen { clip-path: inset(-90px); }
 
