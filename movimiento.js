@@ -88,6 +88,8 @@
     const p = -scene.getBoundingClientRect().top / innerHeight;
     const k = inOut(clamp(p / FLOOD));
     circle.style.clipPath = `circle(${box.rad + (box.far - box.rad) * k}px at ${box.x}px ${box.y}px)`;
+    // El punto arranca turquesa y se vuelve azul a medida que crece
+    circle.style.background = `color-mix(in oklab, var(--color-field) ${Math.round(clamp(k * 1.6) * 100)}%, var(--color-point))`;
     hero.style.visibility = p >= FLOOD ? 'hidden' : '';
     stages.style.visibility = p > FLOOD - 0.05 ? 'visible' : 'hidden';
     title.style.opacity = clamp((p - FLOOD + 0.05) / 0.15);
