@@ -97,6 +97,9 @@ img { display: block; max-width: 100%; height: auto; }
 .punto { display: inline-block; }
 .hero__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-xl); }
 .hero__foot p { max-width: 34ch; font-size: var(--text-lead); line-height: 1.35; }
+.hero__me { display: flex; align-items: center; gap: var(--space-xl); }
+.hero__face { flex: none; border-radius: 50%; }
+.hero__face img { width: clamp(150px, 30svh, 270px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
 .hero__actions { display: flex; align-items: center; gap: var(--space-lg); }
 .btn { display: inline-flex; align-items: center; min-height: 50px; padding-inline: var(--space-lg); background: var(--color-ink); color: var(--color-paper); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out); }
 .btn:hover { background: var(--color-accent); color: var(--color-accent-ink); }
@@ -280,6 +283,8 @@ img { display: block; max-width: 100%; height: auto; }
   .top { flex-wrap: wrap; gap: 0 var(--space-lg); padding-top: var(--space-sm); }
   .top__links { gap: var(--space-lg); }
   .hero { min-height: 0; gap: var(--space-xl); }
+  .hero__me { flex-direction: column; align-items: flex-start; gap: var(--space-lg); }
+  .hero__face img { width: min(52vw, 25svh); }
   .hero__foot { flex-direction: column; align-items: flex-start; gap: var(--space-lg); }
   .stages { padding-top: var(--space-2xl); }
   .stages { padding-bottom: var(--space-2xl); }
@@ -303,6 +308,11 @@ img { display: block; max-width: 100%; height: auto; }
   .hero h1 { font-weight: 200; }
   .pinned .stages li { gap: var(--space-2xs); }
   .pinned .stages li h3 { font-size: min(10.8vw, 13svh); }
+}
+/* Notebooks bajas: la foto y el botón entran sin bajar */
+@media (min-width: 40.01rem) and (max-height: 780px) {
+  .hero { gap: var(--space-xl); padding-block: var(--space-lg); }
+  .hero__face img { width: clamp(120px, 24svh, 200px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; }
