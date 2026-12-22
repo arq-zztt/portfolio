@@ -1,4 +1,4 @@
-👋 ¡Hola! Soy [Tu Nombre], Arquitecta
+👋 ¡Hola! Soy Camila Bazzetta, Arquitecta
 
 Diseño Integral • Interiorismo • Obra • Tecnología BIM & 3D
 
