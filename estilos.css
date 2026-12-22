@@ -33,7 +33,7 @@
   --font-body: "Jost", system-ui, sans-serif;
 
   --weight-heavy: 600; /* títulos grandes */
-  --weight-mid: 500;   /* proyectos y etapas cuando se rellenan */
+  --weight-mid: 500;   /* la última etapa */
 
   --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
   --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px; --space-5xl: 224px;
@@ -84,12 +84,7 @@ img { display: block; max-width: 100%; height: auto; }
 .hero h1 { font-size: var(--text-hero); font-weight: 100; line-height: 0.98; letter-spacing: -0.04em; }
 .hero h1 > span { display: block; }
 .mass { font-weight: var(--weight-heavy); text-align: right; }
-/* Al abrir la página, cada letra pasa de línea fina a trazo lleno, una sola vez */
-.letra { position: relative; display: inline-block; }
-.letra > span { animation: llenar 350ms var(--ease-out) both; animation-delay: var(--d); display: inline-block; }
-.letra::before { content: attr(data-l) / ""; position: absolute; inset: 0; font-weight: 100; text-align: center; opacity: 0; animation: vaciar 350ms var(--ease-out) backwards; animation-delay: var(--d); }
-@keyframes llenar { from { opacity: 0; } }
-@keyframes vaciar { from { opacity: 1; } }
+.punto { display: inline-block; }
 .hero__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-xl); }
 .hero__foot p { max-width: 34ch; font-size: var(--text-lead); line-height: 1.35; }
 .hero__actions { display: flex; align-items: center; gap: var(--space-lg); }
@@ -104,11 +99,13 @@ img { display: block; max-width: 100%; height: auto; }
 .work > h2 { margin-bottom: var(--space-4xl); }
 .bigs { border-bottom: 1px solid var(--color-ink); }
 .big { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xs) var(--gap-columns); align-items: baseline; padding-block: var(--space-2xl); border-top: 1px solid var(--color-ink); text-decoration: none; }
-.big h2, .big h3 { grid-column: 1 / 9; font-size: var(--text-name); font-weight: 200; line-height: 1; letter-spacing: -0.035em; transition: font-weight 450ms var(--ease-out); }
+.big h2, .big h3 { grid-column: 1 / 9; font-size: var(--text-name); font-weight: 300; line-height: 1; letter-spacing: -0.035em; transition: color var(--dur-short) var(--ease-out); }
 .big h2, .big h3 { font-size: clamp(2.75rem, 6.2vw, 6rem); white-space: nowrap; }
 .big span { grid-column: 9 / 12; font-size: var(--text-lead); line-height: 1.35; }
 .big .num { grid-column: 12 / 13; text-align: right; font-variant-numeric: tabular-nums; }
-.big:hover h2, .big:hover h3, .big:focus-visible h2, .big:focus-visible h3 { font-weight: var(--weight-mid); }
+.big { transition: opacity var(--dur-short) var(--ease-out); }
+.big:hover h2, .big:hover h3, .big:focus-visible h2, .big:focus-visible h3 { color: var(--color-accent); }
+@media (hover: hover) { .bigs:has(.big:hover) .big:not(:hover) { opacity: 0.45; } }
 .work > .btn { margin-top: var(--space-2xl); }
 
 /* ---------- Página de proyectos ---------- */
@@ -139,8 +136,8 @@ img { display: block; max-width: 100%; height: auto; }
 .points p { max-width: 36ch; }
 .next { display: block; padding-block: var(--space-4xl); background: var(--color-ink); color: var(--color-paper); text-decoration: none; }
 .next .container { display: grid; gap: var(--space-md); }
-.next strong { font-size: var(--text-name); font-weight: 100; line-height: 1; letter-spacing: -0.035em; transition: font-weight 450ms var(--ease-out); }
-.next:hover strong, .next:focus-visible strong { font-weight: var(--weight-mid); }
+.next strong { font-size: var(--text-name); font-weight: 300; line-height: 1; letter-spacing: -0.035em; text-decoration: underline transparent 2px; text-underline-offset: 0.14em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.next:hover strong, .next:focus-visible strong { text-decoration-color: currentColor; }
 .next:focus-visible { outline-color: var(--color-paper); outline-offset: -8px; }
 
 /* ---------- Tabla con el resto de los proyectos ---------- */
@@ -162,8 +159,8 @@ img { display: block; max-width: 100%; height: auto; }
 .stages li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-sm) var(--gap-columns); align-items: baseline; padding-block: var(--space-md); border-top: 1px solid var(--color-field-rule); }
 .stages h3 { grid-column: 1 / 9; font-size: var(--text-name); line-height: 1; letter-spacing: -0.035em; }
 .stages p { grid-column: 9 / 13; }
-.stages li:nth-child(1) h3 { font-weight: 100; }
-.stages li:nth-child(2) h3 { font-weight: 250; }
+.stages li:nth-child(1) h3 { font-weight: 200; }
+.stages li:nth-child(2) h3 { font-weight: 300; }
 .stages li:nth-child(3) h3 { font-weight: 400; }
 .stages li:nth-child(4) h3 { font-weight: var(--weight-mid); }
 
@@ -201,83 +198,39 @@ img { display: block; max-width: 100%; height: auto; }
 .foot a:hover { color: var(--color-accent); }
 
 /* ---------- Movimiento ----------
-   Todo depende de la clase .js, que agrega movimiento.js.
-   Sin JavaScript, o con "reducir movimiento" activado, la página queda quieta y completa. */
+   Un solo gesto fuerte (el círculo de la portada) y una sola entrada suave para todo lo demás.
+   Depende de la clase .js, que agrega movimiento.js. Sin JavaScript, o con "reducir movimiento", la página queda quieta y completa. */
 .dot { display: none; }
-html.pinned { scroll-padding-top: 0; }
 
-/* La escena fija: el punto crece y las etapas se construyen encima */
-.pinned .scene { height: 420svh; }
+/* La escena de la portada: el punto crece y las etapas aparecen encima */
+.pinned .scene { height: 300svh; }
 .pinned .scene__view { position: sticky; top: 0; height: 100svh; overflow: clip; }
 .pinned .hero { height: calc(100svh - 80px); min-height: 0; }
-.pinned .dot { position: absolute; inset: 0; z-index: 1; display: block; background: var(--color-field); clip-path: circle(0); animation: llenar 300ms var(--ease-out) 900ms backwards; }
+.pinned .dot { position: absolute; inset: 0; z-index: 1; display: block; background: var(--color-field); clip-path: circle(0); }
 .pinned .stages { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; padding-block: var(--space-lg); background: transparent; visibility: hidden; }
 .pinned .stages h2 { margin-bottom: var(--space-lg); }
-.pinned .stages li { position: relative; padding-block: var(--space-sm); border-top-color: transparent; }
-.pinned .stages li::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--color-field-rule); transform: scaleX(var(--line, 0)); transform-origin: left; }
-.pinned .stages li h3 { font-size: min(6.9vw, 6.9rem, 13svh); font-weight: var(--weight, 100); }
-.pinned .stages li p { opacity: var(--text, 0); }
+.pinned .stages li { padding-block: var(--space-sm); }
+.pinned .stages li h3 { font-size: min(6.9vw, 6.9rem, 13svh); }
 
-/* El círculo que sigue al mouse; sobre un enlace crece y se vuelve transparente */
-.cursor { position: fixed; top: 0; left: 0; z-index: 10; width: 56px; height: 56px; margin: -28px 0 0 -28px; color: var(--color-accent); pointer-events: none; opacity: 0; transition: opacity var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+/* La entrada: aparece y se acomoda apenas */
+.rise > span { display: block; }
+.work > h2.rise { margin-bottom: var(--space-4xl); }
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); }
+.js .reveal.seen { opacity: 1; transform: none; }
+
+/* El punto que sigue al mouse; con data-foto en un proyecto, muestra la foto */
+.cursor { position: fixed; top: 0; left: 0; z-index: 10; color: var(--color-accent); pointer-events: none; opacity: 0; transition: opacity var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
 .cursor.on { opacity: 1; }
 .cursor.light { color: var(--color-paper); }
-.cursor::before { content: ""; position: absolute; inset: 0; background: currentColor; transform: scale(0.25); border-radius: 50%; transition: transform 300ms var(--ease-out), opacity var(--dur-short) var(--ease-out); }
-.cursor.link::before { transform: none; opacity: 0.18; }
-.cursor.over-btn::before { opacity: 0; }
-/* Sobre un proyecto, el círculo crece y dice "Ver"; con data-foto, muestra la imagen */
-.cursor span { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; color: var(--color-accent-ink); font-weight: 600; opacity: 0; transition: opacity var(--dur-micro) linear; }
-.cursor.view::before { transform: scale(1.7); opacity: 1; }
-.cursor.view span { opacity: 1; }
-.cursor.view.light span { color: var(--color-ink); }
-.cursor.photo::before { transform: scale(4.6); background: var(--foto) center / cover; }
-.cursor.photo span { opacity: 0; }
+.cursor.over-btn { opacity: 0; }
+.cursor::before { content: ""; position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: currentColor; }
+.cursor span { position: absolute; width: 320px; height: 220px; margin: -110px 0 0 var(--space-lg); background: center / cover; opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+.cursor.photo span { opacity: 1; }
 
-/* Títulos que suben desde atrás de una línea */
-.rise { overflow: clip; padding-bottom: 0.2em; margin-bottom: -0.2em; }
-.rise > span { display: block; }
-.work > h2.spin { margin-bottom: var(--space-4xl); }
-.js .rise > span { transform: translateY(125%); transition: transform 900ms var(--ease-out); }
-.js .seen .rise > span, .js .rise.seen > span { transform: none; }
-
-/* Títulos que entran girando, letra por letra */
-.spin .w { display: inline-block; white-space: nowrap; }
-.spin .l { display: inline-block; }
-.js .spin .l { opacity: 0; transform: translateY(0.35em) rotate(-110deg); transform-origin: 20% 90%; }
-.js .spin.seen .l { opacity: 1; transform: none; transition: transform 520ms var(--ease-out), opacity 160ms linear; transition-delay: calc(var(--i) * 24ms); }
-.enter .page-title.spin.seen .l { transition-delay: calc(360ms + var(--i) * 24ms); }
-
-/* Los proyectos llegan de a uno; la foto se abre desde un círculo, como el punto del inicio */
-.js .bigs li { opacity: 0; transform: translateY(40px); transition: opacity 700ms var(--ease-out), transform 800ms var(--ease-out); }
-.js .bigs li.seen { opacity: 1; transform: none; }
-.js .case__photo img { clip-path: circle(8% at 50% 50%); transition: clip-path 1200ms var(--ease-out) 150ms; }
-.js .case__photo.seen img { clip-path: circle(75% at 50% 50%); }
-.js .points li, .js .case__lead, .js .about > p { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out) 200ms, transform 700ms var(--ease-out) 200ms; }
-.js .points li:nth-child(2) { transition-delay: 300ms; }
-.js .points li:nth-child(3) { transition-delay: 380ms; }
-.js .points li.seen, .js .case__lead.seen, .js .about.seen > p { opacity: 1; transform: none; }
-
-/* Paso entre páginas: un círculo crece desde el clic y se abre en la página nueva */
-.veil { position: fixed; inset: 0; z-index: 30; background: var(--color-accent); clip-path: circle(0 at var(--x) var(--y)); transition: clip-path 480ms cubic-bezier(0.65, 0, 0.35, 1); }
-.veil.full { clip-path: circle(var(--far) at var(--x) var(--y)); }
-.enter::after { content: ""; position: fixed; inset: 0; z-index: 30; background: var(--color-accent); pointer-events: none; animation: abrir 650ms cubic-bezier(0.65, 0, 0.35, 1) both; }
-@keyframes abrir { from { clip-path: circle(120% at 50% 40%); } to { clip-path: circle(0 at 50% 40%); } }
-
-/* El retrato se abre desde el centro; las filas de la tabla llegan de a una */
-.js .portrait { clip-path: circle(0% at 50% 50%); transition: clip-path 1000ms var(--ease-out) 150ms; }
-.js .about.seen .portrait { clip-path: circle(50% at 50% 50%); }
-.js .index tbody tr { opacity: 0; transform: translateY(20px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
-.js .index tbody tr.seen { opacity: 1; transform: none; }
-
-/* Herramientas: las filas llegan una tras otra */
-.js .tools tr { opacity: 0; transform: translateX(-32px); transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out); }
-.js .tools tr:nth-child(2) { transition-delay: 110ms; }
-.js .tools tr:nth-child(3) { transition-delay: 190ms; }
-.js .tools.seen tr { opacity: 1; transform: none; }
-
-/* Contacto: el email pasa de línea a trazo lleno */
-.js .contact__mail { font-weight: 100; transition: font-weight 1100ms var(--ease-out) 200ms; }
-.js .contact__mail.seen { font-weight: var(--weight-heavy); }
+/* Paso entre páginas: un fundido corto */
+.leave body { opacity: 0; transition: opacity 160ms linear; }
+.enter body { animation: aparecer 280ms linear both; }
+@keyframes aparecer { from { opacity: 0; } }
 
 /* ---------- Pantallas chicas ---------- */
 @media (max-width: 60rem) {
@@ -301,8 +254,6 @@ html.pinned { scroll-padding-top: 0; }
   .stages { padding-top: var(--space-2xl); }
   .stages { padding-bottom: var(--space-2xl); }
   .big { padding-block: var(--space-xl); }
-  .big h2, .big h3 { font-weight: 400; }
-  .next strong { font-weight: 250; }
   .big span { grid-column: 1 / 10; }
   .big .num { grid-column: 10 / 13; }
   .points { grid-template-columns: minmax(0, 1fr); }
@@ -320,12 +271,10 @@ html.pinned { scroll-padding-top: 0; }
   .tools th { padding-bottom: var(--space-2xs); }
   .pinned .hero { height: calc(100svh - 104px); justify-content: flex-start; }
   .hero h1 { font-weight: 200; }
-  html:not(.pinned) .stages li:nth-child(1) h3 { font-weight: 200; }
   .pinned .stages li { gap: var(--space-2xs); }
   .pinned .stages li h3 { font-size: min(10.8vw, 13svh); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; }
   a:active { transform: none; }
-  .letra > span, .letra::before { animation: none; }
 }
