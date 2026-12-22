@@ -58,7 +58,7 @@
   function measure() {
     root.classList.add('pinned');
     // Si las etapas no entran en la pantalla, la escena no se fija
-    pinned = stages.firstElementChild.offsetHeight + 32 <= innerHeight && hero.scrollHeight <= hero.clientHeight + 1;
+    pinned = stages.firstElementChild.offsetHeight + 32 <= innerHeight && hero.scrollHeight <= hero.clientHeight + 24;
     root.classList.toggle('pinned', pinned);
     if (!pinned) {
       stages.style.visibility = hero.style.visibility = title.style.opacity = '';
